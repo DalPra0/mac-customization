@@ -1,0 +1,114 @@
+# ==============================================================================
+# Starship Configuration - Theme: Catppuccin Mocha Pastel
+# ==============================================================================
+
+format = """
+[░▒▓](catppuccin_teal)\
+[ 🚀 ](bg:catppuccin_teal fg:catppuccin_crust)\
+[](fg:catppuccin_teal bg:catppuccin_surface0)\
+$directory\
+[](fg:catppuccin_surface0 bg:catppuccin_mauve)\
+$git_branch\
+$git_status\
+[](fg:catppuccin_mauve bg:catppuccin_blue)\
+$c\
+$elixir\
+$elm\
+$golang\
+$gradle\
+$haskell\
+$java\
+$julia\
+$nodejs\
+$nim\
+$rust\
+$scala\
+$python\
+$swift\
+[](fg:catppuccin_blue bg:catppuccin_surface1)\
+$docker_context\
+[](fg:catppuccin_surface1 bg:catppuccin_lavender)\
+$cmd_duration\
+[](fg:catppuccin_lavender)\
+$line_break$character"""
+
+# Paleta de Cores Catppuccin Mocha
+[palette.catppuccin_mocha]
+catppuccin_crust = "#11111b"
+catppuccin_mantle = "#181825"
+catppuccin_base = "#1e1e2e"
+catppuccin_surface0 = "#313244"
+catppuccin_surface1 = "#45475a"
+catppuccin_surface2 = "#585b70"
+catppuccin_overlay0 = "#6c7086"
+catppuccin_overlay1 = "#7f849c"
+catppuccin_overlay2 = "#9399b2"
+catppuccin_subtext0 = "#a6adc8"
+catppuccin_subtext1 = "#bac2de"
+catppuccin_text = "#cdd6f4"
+catppuccin_lavender = "#b4befe"
+catppuccin_blue = "#89b4fa"
+catppuccin_sapphire = "#74c7ec"
+catppuccin_sky = "#89dceb"
+catppuccin_teal = "#94e2d5"
+catppuccin_green = "#a6e3a1"
+catppuccin_yellow = "#f9e2af"
+catppuccin_peach = "#fab387"
+catppuccin_maroon = "#eba0ac"
+catppuccin_red = "#f38ba8"
+catppuccin_mauve = "#cba6f7"
+catppuccin_pink = "#f5c2e7"
+catppuccin_flamingo = "#f2cdcd"
+catppuccin_rosewater = "#f5e0dc"
+
+palette = "catppuccin_mocha"
+
+[directory]
+style = "bg:catppuccin_surface0 fg:catppuccin_text"
+format = "[ $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+"Developer" = "󰲋 "
+
+[git_branch]
+symbol = ""
+style = "bg:catppuccin_mauve fg:catppuccin_crust"
+format = '[ $symbol $branch ]($style)'
+
+[git_status]
+style = "bg:catppuccin_mauve fg:catppuccin_crust"
+format = '[$all_status$ahead_behind ]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:catppuccin_blue fg:catppuccin_crust"
+format = '[ $symbol ($version) ]($style)'
+
+[python]
+symbol = ""
+style = "bg:catppuccin_blue fg:catppuccin_crust"
+format = '[ $symbol ($version) ]($style)'
+
+[swift]
+symbol = ""
+style = "bg:catppuccin_blue fg:catppuccin_crust"
+format = '[ $symbol ($version) ]($style)'
+
+[rust]
+symbol = ""
+style = "bg:catppuccin_blue fg:catppuccin_crust"
+format = '[ $symbol ($version) ]($style)'
+
+[cmd_duration]
+style = "bg:catppuccin_lavender fg:catppuccin_crust"
+format = '[ ⏱ $duration ]($style)'
+
+[character]
+success_symbol = "[❯](bold catppuccin_green)"
+error_symbol = "[❯](bold catppuccin_red)"

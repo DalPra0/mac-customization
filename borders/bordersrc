@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+# ==============================================================================
+# Borders Configuration - Highlight Active Window with Rounded Glow
+# ==============================================================================
+
+# Cores Catppuccin (AQUA: #cba6f7 - Lavender, INACTIVE: transparente)
+ACTIVE_COLOR="0xffcba6f7"
+INACTIVE_COLOR="0x00000000"
+
+borders \
+    style=round \
+    width=5.0 \
+    hidpi=on \
+    active_color="$ACTIVE_COLOR" \
+    inactive_color="$INACTIVE_COLOR" \
+    ax_focus=on
