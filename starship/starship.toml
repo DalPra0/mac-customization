@@ -31,9 +31,10 @@ $docker_context\
 $cmd_duration\
 [](fg:catppuccin_lavender)\
 $line_break$character"""
+palette = "catppuccin_mocha"
 
 # Paleta de Cores Catppuccin Mocha
-[palette.catppuccin_mocha]
+[palettes.catppuccin_mocha]
 catppuccin_crust = "#11111b"
 catppuccin_mantle = "#181825"
 catppuccin_base = "#1e1e2e"
@@ -61,7 +62,6 @@ catppuccin_pink = "#f5c2e7"
 catppuccin_flamingo = "#f2cdcd"
 catppuccin_rosewater = "#f5e0dc"
 
-palette = "catppuccin_mocha"
 
 [directory]
 style = "bg:catppuccin_surface0 fg:catppuccin_text"

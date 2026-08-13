@@ -1,54 +1,148 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SketchyBar Main Configuration File - Theme: Catppuccin
+# SketchyBar Configuration - Catppuccin Mocha (Notch-Safe & 100% Clickable)
 # ==============================================================================
 
-# Cores
-BLACK=0xff181825
-WHITE=0xffcdd6f4
-PURPLE=0xffcba6f7
+PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+
+# Cores Catppuccin Mocha
+CRUST=0xff11111b
+MANTLE=0xff181825
+SURFACE0=0xff313244
+SURFACE1=0xff45475a
+SURFACE2=0xff585b70
+TEXT=0xffcdd6f4
+LAVENDER=0xffb4befe
+MAUVE=0xffcba6f7
 BLUE=0xff89b4fa
-GREEN=0ffa6e3a1
+TEAL=0xff94e2d5
+GREEN=0xffa6e3a1
+PEACH=0xfffab387
+YELLOW=0xfff9e2af
+RED=0xfff38ba8
 TRANSPARENT=0x00000000
+BAR_BG=0x5511111b
 
+# Reset e Configuração da Barra (Ajustada para o Notch do MacBook)
 sketchybar --bar \
-  height=32 \
-  color=$TRANSPARENT \
+  height=36 \
+  color=$BAR_BG \
+  border_color=$SURFACE0 \
+  border_width=1 \
   margin=10 \
-  y_offset=5 \
-  corner_radius=12 \
-  blur_radius=20 \
-  position=top
+  y_offset=6 \
+  corner_radius=10 \
+  blur_radius=30 \
+  position=top \
+  topmost=window \
+  padding_left=10 \
+  padding_right=10
 
-# Estilo Padrão de Itens
+# Estilo Padrão para Itens da Barra
 sketchybar --default \
   icon.font="JetBrainsMono Nerd Font:Bold:14.0" \
   label.font="JetBrainsMono Nerd Font:Bold:12.0" \
-  icon.color=$WHITE \
-  label.color=$WHITE \
+  icon.color=$TEXT \
+  label.color=$TEXT \
   background.height=26 \
   background.corner_radius=8 \
-  background.color=$BLACK
+  background.color=$SURFACE0 \
+  background.drawing=on \
+  padding_left=3 \
+  padding_right=3 \
+  label.padding_left=4 \
+  label.padding_right=8 \
+  icon.padding_left=8 \
+  icon.padding_right=4
 
-# Espaços do AeroSpace
+# ----------------- ESQUERDA (Left) -----------------
+# 1. Logo Apple
+sketchybar --add item apple.logo left \
+  --set apple.logo icon="" \
+  icon.color=$MAUVE \
+  background.drawing=off \
+  label.drawing=off \
+  padding_right=8
+
+# 2. Espaços / Workspaces (1 a 5)
+sketchybar --add event aerospace_workspace_change 2>/dev/null || true
+
 for i in 1 2 3 4 5; do
   sketchybar --add item space.$i left \
     --set space.$i icon=$i \
     label.drawing=off \
-    script="sketchybar --set \$NAME background.color=\$(if [ \$SELECTED = true ]; then echo $PURPLE; else echo $BLACK; fi)"
+    background.color=$SURFACE0 \
+    script="$PLUGIN_DIR/space.sh" \
+    --subscribe space.$i space_change aerospace_workspace_change
 done
 
-# Widget do Relógio
+# 3. Nome do App Ativo
+sketchybar --add item front_app left \
+  --set front_app icon.drawing=off \
+  background.color=$SURFACE1 \
+  label.color=$TEXT \
+  script="$PLUGIN_DIR/front_app.sh" \
+  --subscribe front_app front_app_switched
+
+# 4. Música / Spotify (ao lado do App Ativo, longe do Notch)
+sketchybar --add item media left \
+  --set media icon="" \
+  icon.color=$GREEN \
+  background.color=$SURFACE0 \
+  drawing=off \
+  update_freq=5 \
+  script="$PLUGIN_DIR/media.sh" \
+  --subscribe media media_change
+
+# ----------------- CENTRO (Totalmente Vazio para o Notch) -----------------
+# Nenhum item no centro para nunca colidir com o Notch da câmera.
+
+# ----------------- DIREITA (Right - 100% Clicáveis) -----------------
+# 1. Relógio / Calendário (Clique: Abre o Calendário)
 sketchybar --add item clock right \
   --set clock update_freq=10 \
   icon="󰥔" \
-  script="sketchybar --set \$NAME label=\"\$(date '+%H:%M | %a %d %b')\""
+  icon.color=$MAUVE \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/clock.sh" \
+  click_script="open -a Calendar"
 
-# Widget do Spotify / Mídia
-sketchybar --add item media center \
-  --set media icon="" \
-  update_freq=5 \
-  script="sketchybar --set \$NAME label=\"\$(sb-spotify 2>/dev/null || echo 'Spotify')\""
+# 2. Central de Controle (Clique: Abre Ajustes da Central de Controle)
+sketchybar --add item control_center right \
+  --set control_center icon="󰕮" \
+  icon.color=$PEACH \
+  background.color=$SURFACE0 \
+  label.drawing=off \
+  click_script="open 'x-apple.systempreferences:com.apple.ControlCenter-Settings.extension'"
+
+# 3. Bateria (Clique: Abre Ajustes de Bateria)
+sketchybar --add item battery right \
+  --set battery update_freq=30 \
+  icon="󰁹" \
+  icon.color=$TEAL \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/battery.sh" \
+  click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" \
+  --subscribe battery power_source_change system_woke
+
+# 4. Volume (Clique: Abre Ajustes de Som)
+sketchybar --add item volume right \
+  --set volume update_freq=10 \
+  icon="󰕾" \
+  icon.color=$PEACH \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/volume.sh" \
+  click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'" \
+  --subscribe volume volume_change
+
+# 5. Wi-Fi (Clique: Abre Ajustes de Wi-Fi)
+sketchybar --add item wifi right \
+  --set wifi update_freq=20 \
+  icon="󰤨" \
+  icon.color=$BLUE \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/wifi.sh" \
+  click_script="open 'x-apple.systempreferences:com.apple.wifi-settings-extension'"
 
 sketchybar --update
