@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SketchyBar - Floating Segmented Islands Rice (Catppuccin Mocha)
+# SketchyBar - Unified Solid Capsule Bar (Catppuccin Mocha - Notch Safe)
 # ==============================================================================
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
@@ -12,6 +12,7 @@ MANTLE=0xff181825
 BASE=0xff1e1e2e
 SURFACE0=0xff313244
 SURFACE1=0xff45475a
+SURFACE2=0xff585b70
 TEXT=0xffcdd6f4
 MAUVE=0xffcba6f7
 BLUE=0xff89b4fa
@@ -22,19 +23,20 @@ YELLOW=0xfff9e2af
 RED=0xfff38ba8
 TRANSPARENT=0x00000000
 
-# Fundo Glassmorphism das Ilhas Flutuantes
-ISLAND_BG=0xcc181825
-BORDER_COLOR=0x55cba6f7
+# Fundo Unificado da Barra
+BAR_BG=0xee181825
+BAR_BORDER=0x44cba6f7
 
-# Reset da Barra Principal (Barra invisível com ilhas flutuantes)
+# Configuração da Barra Unificada Contínua
 sketchybar --bar \
-  height=36 \
-  color=$TRANSPARENT \
-  border_width=0 \
+  height=34 \
+  color=$BAR_BG \
+  border_color=$BAR_BORDER \
+  border_width=1 \
   margin=8 \
-  y_offset=6 \
-  corner_radius=0 \
-  blur_radius=0 \
+  y_offset=4 \
+  corner_radius=10 \
+  blur_radius=30 \
   position=top \
   topmost=window \
   padding_left=8 \
@@ -46,21 +48,26 @@ sketchybar --default \
   label.font="JetBrainsMono Nerd Font:Bold:12.0" \
   icon.color=$TEXT \
   label.color=$TEXT \
-  background.drawing=off \
-  padding_left=4 \
-  padding_right=4 \
-  label.padding_left=4 \
+  background.height=22 \
+  background.corner_radius=6 \
+  background.color=$SURFACE0 \
+  background.drawing=on \
+  padding_left=2 \
+  padding_right=2 \
+  label.padding_left=3 \
   label.padding_right=6 \
   icon.padding_left=6 \
-  icon.padding_right=4
+  icon.padding_right=3
 
 # ==============================================================================
-# 🏝️ ILHA 1:  Apple + Workspaces Inteligentes com Ícones (AeroSpace)
+# 🌟 LADO ESQUERDO:  Logo + Workspaces Inteligentes + App Ativo + IA
 # ==============================================================================
 sketchybar --add item apple.logo left \
   --set apple.logo icon="" \
   icon.color=$MAUVE \
-  padding_right=6
+  background.drawing=off \
+  label.drawing=off \
+  padding_right=4
 
 sketchybar --add event aerospace_workspace_change 2>/dev/null || true
 
@@ -72,111 +79,33 @@ for i in 1 2 3 4 5; do
     --subscribe space.$i space_change aerospace_workspace_change front_app_switched
 done
 
-sketchybar --add bracket workspace_island apple.logo space.1 space.2 space.3 space.4 space.5 \
-  --set workspace_island \
-  background.color=$ISLAND_BG \
-  background.border_color=$BORDER_COLOR \
-  background.border_width=1 \
-  background.corner_radius=10 \
-  background.blur_radius=25 \
-  background.height=28 \
-  background.drawing=on
-
-# ==============================================================================
-# 🏝️ ILHA 2: Aplicativo Ativo + Monitor de IA / Ollama
-# ==============================================================================
+# Aplicativo Ativo
 sketchybar --add item front_app left \
-  --set front_app icon.font="sketchybar-app-font:Regular:14.0" \
+  --set front_app icon.font="sketchybar-app-font:Regular:13.0" \
+  background.color=$SURFACE1 \
   label.color=$TEXT \
   script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched
 
+# Status IA / Ollama
 sketchybar --add item ollama left \
   --set ollama update_freq=10 \
   icon="󰚩" \
   script="$PLUGIN_DIR/ollama.sh"
 
-sketchybar --add bracket dev_app_island front_app ollama \
-  --set dev_app_island \
-  background.color=$ISLAND_BG \
-  background.border_color=0x5589b4fa \
-  background.border_width=1 \
-  background.corner_radius=10 \
-  background.blur_radius=25 \
-  background.height=28 \
-  background.drawing=on
-
 # ==============================================================================
-# 🏝️ ILHA 3: Player Interativo do Spotify (Anterior, Play/Pause, Próxima, Título)
+# 🎵 LADO DIREITO: Player Spotify + Rede + Hardware + Relógio
 # ==============================================================================
-sketchybar --add item media.logo right \
-  --set media.logo icon="" \
-  icon.color=$GREEN \
-  padding_right=2 \
-  drawing=off
 
-sketchybar --add item media.prev right \
-  --set media.prev icon="󰒮" \
-  icon.color=$TEXT \
-  padding_left=2 \
-  padding_right=2 \
-  drawing=off \
-  click_script="osascript -e 'tell application \"Spotify\" to previous track' 2>/dev/null; $PLUGIN_DIR/media.sh"
+# 1. Relógio & Data (Extrema Direita)
+sketchybar --add item clock right \
+  --set clock update_freq=10 \
+  icon="󰥔" \
+  icon.color=$MAUVE \
+  background.color=$SURFACE1 \
+  script="$PLUGIN_DIR/clock.sh"
 
-sketchybar --add item media.play right \
-  --set media.play icon="󰐊" \
-  icon.color=$GREEN \
-  padding_left=2 \
-  padding_right=2 \
-  drawing=off \
-  click_script="osascript -e 'tell application \"Spotify\" to playpause' 2>/dev/null; $PLUGIN_DIR/media.sh"
-
-sketchybar --add item media.next right \
-  --set media.next icon="󰒭" \
-  icon.color=$TEXT \
-  padding_left=2 \
-  padding_right=2 \
-  drawing=off \
-  click_script="osascript -e 'tell application \"Spotify\" to next track' 2>/dev/null; $PLUGIN_DIR/media.sh"
-
-sketchybar --add item media.title right \
-  --set media.title label="" \
-  label.color=$TEXT \
-  drawing=off \
-  click_script="open -a Spotify"
-
-sketchybar --add bracket media_island media.logo media.prev media.play media.next media.title \
-  --set media_island \
-  background.color=$ISLAND_BG \
-  background.border_color=0x55a6e3a1 \
-  background.border_width=1 \
-  background.corner_radius=10 \
-  background.blur_radius=25 \
-  background.height=28 \
-  drawing=off
-
-# Registra atualização do player de mídia
-sketchybar --add item media_trigger right \
-  --set media_trigger drawing=off update_freq=3 \
-  script="$PLUGIN_DIR/media.sh" \
-  --subscribe media_trigger media_change
-
-# ==============================================================================
-# 🏝️ ILHA 4: Velocímetro de Rede + Bateria + Volume
-# ==============================================================================
-sketchybar --add item network right \
-  --set network update_freq=2 \
-  icon="󰖩" \
-  icon.color=$BLUE \
-  script="$PLUGIN_DIR/network.sh"
-
-sketchybar --add item volume right \
-  --set volume update_freq=5 \
-  icon="󰕾" \
-  icon.color=$PEACH \
-  script="$PLUGIN_DIR/volume.sh" \
-  --subscribe volume volume_change
-
+# 2. Bateria
 sketchybar --add item battery right \
   --set battery update_freq=30 \
   icon="󰁹" \
@@ -184,33 +113,49 @@ sketchybar --add item battery right \
   script="$PLUGIN_DIR/battery.sh" \
   --subscribe battery power_source_change system_woke
 
-sketchybar --add bracket stats_island network volume battery \
-  --set stats_island \
-  background.color=$ISLAND_BG \
-  background.border_color=0x5594e2d5 \
-  background.border_width=1 \
-  background.corner_radius=10 \
-  background.blur_radius=25 \
-  background.height=28 \
-  background.drawing=on
+# 3. Volume
+sketchybar --add item volume right \
+  --set volume update_freq=5 \
+  icon="󰕾" \
+  icon.color=$PEACH \
+  script="$PLUGIN_DIR/volume.sh" \
+  --subscribe volume volume_change
 
-# ==============================================================================
-# 🏝️ ILHA 5: Relógio & Data
-# ==============================================================================
-sketchybar --add item clock right \
-  --set clock update_freq=10 \
-  icon="󰥔" \
-  icon.color=$MAUVE \
-  script="$PLUGIN_DIR/clock.sh"
+# 4. Velocímetro de Rede
+sketchybar --add item network right \
+  --set network update_freq=2 \
+  icon="󰖩" \
+  icon.color=$BLUE \
+  script="$PLUGIN_DIR/network.sh"
 
-sketchybar --add bracket clock_island clock \
-  --set clock_island \
-  background.color=$ISLAND_BG \
-  background.border_color=$BORDER_COLOR \
-  background.border_width=1 \
-  background.corner_radius=10 \
-  background.blur_radius=25 \
-  background.height=28 \
-  background.drawing=on
+# 5. Player de Mídia / Spotify (Compacto e Interativo)
+sketchybar --add item media.title right \
+  --set media.title label="" \
+  label.color=$TEXT \
+  drawing=off \
+  click_script="open -a Spotify"
+
+sketchybar --add item media.next right \
+  --set media.next icon="󰒭" \
+  icon.color=$TEXT \
+  drawing=off \
+  click_script="osascript -e 'tell application \"Spotify\" to next track' 2>/dev/null; $PLUGIN_DIR/media.sh"
+
+sketchybar --add item media.play right \
+  --set media.play icon="󰐊" \
+  icon.color=$GREEN \
+  drawing=off \
+  click_script="osascript -e 'tell application \"Spotify\" to playpause' 2>/dev/null; $PLUGIN_DIR/media.sh"
+
+sketchybar --add item media.prev right \
+  --set media.prev icon="󰒮" \
+  icon.color=$TEXT \
+  drawing=off \
+  click_script="osascript -e 'tell application \"Spotify\" to previous track' 2>/dev/null; $PLUGIN_DIR/media.sh"
+
+sketchybar --add item media_trigger right \
+  --set media_trigger drawing=off update_freq=3 \
+  script="$PLUGIN_DIR/media.sh" \
+  --subscribe media_trigger media_change
 
 sketchybar --update

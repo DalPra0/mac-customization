@@ -9,7 +9,7 @@ if pgrep -x "Spotify" >/dev/null; then
   if [ "$STATE" = "playing" ] || [ "$STATE" = "paused" ]; then
     ARTIST=$(osascript -e 'tell application "Spotify" to artist of current track as string' 2>/dev/null)
     TRACK=$(osascript -e 'tell application "Spotify" to name of current track as string' 2>/dev/null)
-    TITLE="$ARTIST - $TRACK"
+    TITLE="$TRACK"
     if [ "$STATE" = "playing" ]; then
       PLAY_ICON="󰏤" # pause icon
     else
@@ -19,18 +19,16 @@ if pgrep -x "Spotify" >/dev/null; then
 fi
 
 if [ -n "$TITLE" ]; then
-  if [ ${#TITLE} -gt 25 ]; then
-    TITLE="${TITLE:0:23}..."
+  if [ ${#TITLE} -gt 16 ]; then
+    TITLE="${TITLE:0:14}…"
   fi
   sketchybar --set media.prev drawing=on \
              --set media.play drawing=on icon="$PLAY_ICON" \
              --set media.next drawing=on \
-             --set media.title drawing=on label="$TITLE" \
-             --set media_island drawing=on
+             --set media.title drawing=on label="$TITLE"
 else
   sketchybar --set media.prev drawing=off \
              --set media.play drawing=off \
              --set media.next drawing=off \
-             --set media.title drawing=off \
-             --set media_island drawing=off
+             --set media.title drawing=off
 fi

@@ -44,4 +44,4 @@ echo "$IN_BYTES" > "$DOWNFILE"
 echo "$OUT_BYTES" > "$UPFILE"
 echo "$NOW" > "$TIMEFILE"
 
-sketchybar --set "$NAME" label="↓$DOWN_STR ↑$UP_STR"
+sketchybar --set "$NAME" label="↓$DOWN_STR"
