@@ -4,7 +4,7 @@ case "$SENDER" in
   "mouse.entered")
     sketchybar --set "$NAME" popup.drawing=on
     ;;
-  "mouse.exited"|"mouse.exited.global")
+  "mouse.exited.global")
     sketchybar --set "$NAME" popup.drawing=off
     ;;
   *)
@@ -27,13 +27,13 @@ case "$SENDER" in
       fi
       
       LABEL="$MODEL"
-      COLOR=0xffa6e3a1 # Green
+      COLOR=0xffa6e3a1
       STATUS_STR="Status: Online (Metal GPU)"
     else
       MODEL="Standby"
       VRAM_STR="0 GB"
       LABEL="IA: Standby"
-      COLOR=0xff94e2d5 # Teal
+      COLOR=0xff94e2d5
       STATUS_STR="Status: Pronto para Uso"
     fi
 

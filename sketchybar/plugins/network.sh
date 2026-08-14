@@ -4,7 +4,7 @@ case "$SENDER" in
   "mouse.entered")
     sketchybar --set "$NAME" popup.drawing=on
     ;;
-  "mouse.exited"|"mouse.exited.global")
+  "mouse.exited.global")
     sketchybar --set "$NAME" popup.drawing=off
     ;;
   *)
