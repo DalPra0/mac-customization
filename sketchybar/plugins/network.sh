@@ -27,17 +27,8 @@ if [ -f "$UPFILE" ] && [ -f "$DOWNFILE" ] && [ -f "$TIMEFILE" ]; then
   else
     DOWN_STR="${DIFF_IN}B"
   fi
-
-  if [ "$DIFF_OUT" -ge 1048576 ]; then
-    UP_STR=$(awk -v b="$DIFF_OUT" 'BEGIN {printf "%.1fM", b/1048576}')
-  elif [ "$DIFF_OUT" -ge 1024 ]; then
-    UP_STR=$(awk -v b="$DIFF_OUT" 'BEGIN {printf "%.0fK", b/1024}')
-  else
-    UP_STR="${DIFF_OUT}B"
-  fi
 else
   DOWN_STR="0K"
-  UP_STR="0K"
 fi
 
 echo "$IN_BYTES" > "$DOWNFILE"
@@ -45,3 +36,11 @@ echo "$OUT_BYTES" > "$UPFILE"
 echo "$NOW" > "$TIMEFILE"
 
 sketchybar --set "$NAME" label="↓$DOWN_STR"
+
+# Update popup details
+IP_LOCAL=$(ipconfig getifaddr en0 2>/dev/null || echo "127.0.0.1")
+SSID=$(networksetup -getairportnetwork en0 2>/dev/null | awk -F': ' '{print $2}')
+if [ -z "$SSID" ]; then SSID="Wi-Fi"; fi
+
+sketchybar --set network.ip label="IP: $IP_LOCAL" \
+           --set network.ssid label="Rede: $SSID"
