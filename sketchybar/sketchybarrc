@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SketchyBar - Catppuccin Mocha Rice (Animated Mascot, Hover Popups & Dual-Tone)
+# SketchyBar - Super Clean Catppuccin Mocha Rice (Interactive & Productive)
 # ==============================================================================
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+
+# Iniciar o auto-hider suave para quando o mouse for até o topo (zero conflito com a barra do Mac)
+pkill -f "menu_toggle" 2>/dev/null || true
+if [ -f "$PLUGIN_DIR/menu_toggle" ]; then
+  "$PLUGIN_DIR/menu_toggle" &
+fi
 
 # Paleta Catppuccin Mocha
 CRUST=0xff11111b
@@ -64,7 +70,7 @@ sketchybar --default \
   icon.padding_right=3
 
 # ==============================================================================
-# 🌟 LADO ESQUERDO:  Logo + Workspaces + App Ativo + IA + Mascote Animado
+# 🌟 LADO ESQUERDO:  Logo + Workspaces + App Ativo + IA + Git + Cafeína
 # ==============================================================================
 
 # Logo Apple
@@ -86,7 +92,7 @@ for i in 1 2 3 4 5; do
     --subscribe space.$i space_change aerospace_workspace_change front_app_switched
 done
 
-# Aplicativo Ativo (com ícone dedicado)
+# Aplicativo Ativo
 sketchybar --add item front_app left \
   --set front_app icon.font="sketchybar-app-font:Regular:13.0" \
   icon.color=$SAPPHIRE \
@@ -103,18 +109,25 @@ sketchybar --add item ollama left \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/ollama.sh"
 
-# Mascote Animado (Arcade Pac-Man & Ghost)
-sketchybar --add item mascot left \
-  --set mascot update_freq=1 \
-  icon="" \
-  icon.drawing=off \
-  label.color=$YELLOW \
-  label.font="JetBrainsMono Nerd Font:Bold:13.0" \
+# Git Live Repo Tracker
+sketchybar --add item git left \
+  --set git update_freq=15 \
+  icon="" \
+  icon.color=$MAUVE \
   background.color=$SURFACE0 \
-  script="$PLUGIN_DIR/mascot.sh"
+  script="$PLUGIN_DIR/git.sh"
+
+# Modo Cafeína / Anti-Sleep (1 Clique)
+sketchybar --add item caffeine left \
+  --set caffeine update_freq=60 \
+  icon="☕" \
+  icon.color=$PEACH \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/caffeine.sh" \
+  click_script="$PLUGIN_DIR/caffeine.sh toggle"
 
 # ==============================================================================
-# 🎵 LADO DIREITO: Spotify + Rede + Hardware + Relógio com Popups
+# 🎵 LADO DIREITO: Spotify (com Popup de Álbum) + Rede + Hardware + Relógio
 # ==============================================================================
 
 # 1. Relógio & Data (Extrema Direita)
@@ -185,13 +198,27 @@ sketchybar --add item network.ip popup.network \
 sketchybar --add item network.up popup.network \
   --set network.up icon="󰛳" icon.color=$LAVENDER label="Upload" label.color=$TEXT background.drawing=off
 
-# 5. Player de Mídia do Spotify (com Equalizador Animado e Botões)
+# 5. Player de Mídia do Spotify (com Equalizador Animado, Botões e Hover Popup de Álbum)
 sketchybar --add item media.title right \
   --set media.title label="" \
   label.color=$GREEN \
   background.color=$SURFACE0 \
   drawing=off \
-  click_script="open -a Spotify"
+  click_script="open -a Spotify" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$GREEN \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=center \
+  popup.y_offset=8 \
+  --subscribe media.title mouse.entered mouse.exited mouse.exited.global
+
+# Sub-itens do Popup do Spotify
+sketchybar --add item media.artist popup.media.title \
+  --set media.artist icon="󰠃" icon.color=$GREEN label="Artista" label.color=$TEXT background.drawing=off
+
+sketchybar --add item media.album popup.media.title \
+  --set media.album icon="󰀥" icon.color=$LAVENDER label="Álbum" label.color=$TEXT background.drawing=off
 
 sketchybar --add item media.next right \
   --set media.next icon="󰒭" \
