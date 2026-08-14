@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SketchyBar - Super Clean Catppuccin Mocha Rice (Interactive & Productive)
+# SketchyBar - Master AI & Developer Rice (Catppuccin Mocha)
 # ==============================================================================
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 
-# Iniciar o auto-hider suave para quando o mouse for até o topo (zero conflito com a barra do Mac)
+# Auto-hider suave para quando o mouse sobe até o topo
 pkill -f "menu_toggle" 2>/dev/null || true
 if [ -f "$PLUGIN_DIR/menu_toggle" ]; then
   "$PLUGIN_DIR/menu_toggle" &
@@ -70,7 +70,7 @@ sketchybar --default \
   icon.padding_right=3
 
 # ==============================================================================
-# 🌟 LADO ESQUERDO:  Logo + Workspaces + App Ativo + IA + Git + Cafeína
+# 🌟 LADO ESQUERDO:  Logo + Workspaces + App Ativo + Central de IA + Git + Cafeína
 # ==============================================================================
 
 # Logo Apple
@@ -101,13 +101,34 @@ sketchybar --add item front_app left \
   script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched
 
-# Status de IA (Ollama)
+# Central de IA / Ollama (com Hover Popup de VRAM e Modelos)
 sketchybar --add item ollama left \
-  --set ollama update_freq=10 \
+  --set ollama update_freq=5 \
   icon="󱙺" \
   icon.color=$TEAL \
   background.color=$SURFACE0 \
-  script="$PLUGIN_DIR/ollama.sh"
+  script="$PLUGIN_DIR/ollama.sh" \
+  click_script="sketchybar --set ollama popup.drawing=toggle" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$TEAL \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=center \
+  popup.y_offset=8 \
+  --subscribe ollama mouse.entered mouse.exited mouse.exited.global
+
+# Sub-itens do Popup de IA
+sketchybar --add item ollama.model popup.ollama \
+  --set ollama.model icon="󰚩" icon.color=$TEAL label="Modelo: Nenhum" label.color=$TEXT background.drawing=off
+
+sketchybar --add item ollama.vram popup.ollama \
+  --set ollama.vram icon="󰍛" icon.color=$SAPPHIRE label="VRAM: 0 GB / 24GB" label.color=$TEXT background.drawing=off
+
+sketchybar --add item ollama.status popup.ollama \
+  --set ollama.status icon="⚡" icon.color=$GREEN label="Status: Metal GPU" label.color=$TEXT background.drawing=off
+
+sketchybar --add item ollama.count popup.ollama \
+  --set ollama.count icon="󰏖" icon.color=$MAUVE label="Modelos: 0" label.color=$TEXT background.drawing=off
 
 # Git Live Repo Tracker
 sketchybar --add item git left \
@@ -117,7 +138,7 @@ sketchybar --add item git left \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/git.sh"
 
-# Modo Cafeína / Anti-Sleep (1 Clique)
+# Modo Cafeína / Anti-Sleep
 sketchybar --add item caffeine left \
   --set caffeine update_freq=60 \
   icon="☕" \
@@ -127,7 +148,7 @@ sketchybar --add item caffeine left \
   click_script="$PLUGIN_DIR/caffeine.sh toggle"
 
 # ==============================================================================
-# 🎵 LADO DIREITO: Spotify (com Popup de Álbum) + Rede + Hardware + Relógio
+# 🎵 LADO DIREITO: Spotify (com Popup) + Rede (com Popup) + Hardware + Relógio
 # ==============================================================================
 
 # 1. Relógio & Data (Extrema Direita)
@@ -139,7 +160,7 @@ sketchybar --add item clock right \
   script="$PLUGIN_DIR/clock.sh" \
   click_script="open -a Calendar"
 
-# 2. Bateria (com Hover Popup Funcional)
+# 2. Bateria (com Hover Popup)
 sketchybar --add item battery right \
   --set battery update_freq=30 \
   icon="󰁹" \
@@ -172,7 +193,7 @@ sketchybar --add item volume right \
   click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'" \
   --subscribe volume volume_change
 
-# 4. Velocímetro de Rede (com Hover Popup Funcional)
+# 4. Velocímetro de Rede (com Hover Popup)
 sketchybar --add item network right \
   --set network update_freq=2 \
   icon="󰖩" \
@@ -198,7 +219,7 @@ sketchybar --add item network.ip popup.network \
 sketchybar --add item network.up popup.network \
   --set network.up icon="󰛳" icon.color=$LAVENDER label="Upload" label.color=$TEXT background.drawing=off
 
-# 5. Player de Mídia do Spotify (com Equalizador Animado, Botões e Hover Popup de Álbum)
+# 5. Player de Mídia do Spotify (com Equalizador Animado e Hover Popup de Álbum)
 sketchybar --add item media.title right \
   --set media.title label="" \
   label.color=$GREEN \
