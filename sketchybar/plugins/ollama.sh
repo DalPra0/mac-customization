@@ -7,7 +7,7 @@ if [ -n "$OLLAMA_PS" ] && [[ "$OLLAMA_PS" != *"offline"* ]]; then
   if [ -z "$MODEL" ]; then
     MODEL="ready"
   fi
-  sketchybar --set "$NAME" icon="󰚩" icon.color=0xffa6e3a1 label="AI: $MODEL" label.color=0xffcdd6f4
+  sketchybar --set "$NAME" icon="󱙺" icon.color=0xffa6e3a1 label="$MODEL" label.color=0xffcdd6f4
 else
-  sketchybar --set "$NAME" icon="󰚩" icon.color=0xff6c7086 label="AI: off" label.color=0xff6c7086 click_script="open -a Ollama 2>/dev/null || ollama serve &"
+  sketchybar --set "$NAME" icon="󱙺" icon.color=0xff6c7086 label="off" label.color=0xff6c7086 click_script="open -a Ollama 2>/dev/null || ollama serve &"
 fi

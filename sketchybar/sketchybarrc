@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SketchyBar - Unified Solid Capsule Bar (Catppuccin Mocha - Notch Safe)
+# SketchyBar - Ultra Aesthetic Catppuccin Mocha Rice (Animated & Vibrant)
 # ==============================================================================
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 
-# Cores Catppuccin Mocha
+# Paleta Catppuccin Mocha
 CRUST=0xff11111b
 MANTLE=0xff181825
 BASE=0xff1e1e2e
@@ -14,20 +14,23 @@ SURFACE0=0xff313244
 SURFACE1=0xff45475a
 SURFACE2=0xff585b70
 TEXT=0xffcdd6f4
+LAVENDER=0xffb4befe
 MAUVE=0xffcba6f7
 BLUE=0xff89b4fa
+SAPPHIRE=0xff74c7ec
+SKY=0xff89dceb
 TEAL=0xff94e2d5
 GREEN=0xffa6e3a1
 PEACH=0xfffab387
 YELLOW=0xfff9e2af
+PINK=0xfff5c2e7
 RED=0xfff38ba8
 TRANSPARENT=0x00000000
 
-# Fundo Unificado da Barra
 BAR_BG=0xee181825
 BAR_BORDER=0x44cba6f7
 
-# Configuração da Barra Unificada Contínua
+# Configuração da Barra Unificada
 sketchybar --bar \
   height=34 \
   color=$BAR_BG \
@@ -42,7 +45,7 @@ sketchybar --bar \
   padding_left=8 \
   padding_right=8
 
-# Estilo Padrão para Itens da Barra
+# Estilo Padrão para os Itens
 sketchybar --default \
   icon.font="JetBrainsMono Nerd Font:Bold:13.0" \
   label.font="JetBrainsMono Nerd Font:Bold:12.0" \
@@ -62,6 +65,8 @@ sketchybar --default \
 # ==============================================================================
 # 🌟 LADO ESQUERDO:  Logo + Workspaces Inteligentes + App Ativo + IA
 # ==============================================================================
+
+# Logo Apple
 sketchybar --add item apple.logo left \
   --set apple.logo icon="" \
   icon.color=$MAUVE \
@@ -69,6 +74,7 @@ sketchybar --add item apple.logo left \
   label.drawing=off \
   padding_right=4
 
+# Workspaces AeroSpace (1 a 5) com Ícones dos Apps
 sketchybar --add event aerospace_workspace_change 2>/dev/null || true
 
 for i in 1 2 3 4 5; do
@@ -79,22 +85,25 @@ for i in 1 2 3 4 5; do
     --subscribe space.$i space_change aerospace_workspace_change front_app_switched
 done
 
-# Aplicativo Ativo
+# Aplicativo Ativo (com ícone dedicado via sketchybar-app-font)
 sketchybar --add item front_app left \
   --set front_app icon.font="sketchybar-app-font:Regular:13.0" \
+  icon.color=$SAPPHIRE \
   background.color=$SURFACE1 \
   label.color=$TEXT \
   script="$PLUGIN_DIR/front_app.sh" \
   --subscribe front_app front_app_switched
 
-# Status IA / Ollama
+# Status de IA (Ollama)
 sketchybar --add item ollama left \
   --set ollama update_freq=10 \
-  icon="󰚩" \
+  icon="󱙺" \
+  icon.color=$TEAL \
+  background.color=$SURFACE0 \
   script="$PLUGIN_DIR/ollama.sh"
 
 # ==============================================================================
-# 🎵 LADO DIREITO: Player Spotify + Rede + Hardware + Relógio
+# 🎵 LADO DIREITO: Spotify Interativo com Waveform + Rede + Hardware + Relógio
 # ==============================================================================
 
 # 1. Relógio & Data (Extrema Direita)
@@ -105,11 +114,12 @@ sketchybar --add item clock right \
   background.color=$SURFACE1 \
   script="$PLUGIN_DIR/clock.sh"
 
-# 2. Bateria
+# 2. Bateria (Cores Dinâmicas)
 sketchybar --add item battery right \
   --set battery update_freq=30 \
   icon="󰁹" \
   icon.color=$TEAL \
+  background.color=$SURFACE0 \
   script="$PLUGIN_DIR/battery.sh" \
   --subscribe battery power_source_change system_woke
 
@@ -118,6 +128,7 @@ sketchybar --add item volume right \
   --set volume update_freq=5 \
   icon="󰕾" \
   icon.color=$PEACH \
+  background.color=$SURFACE0 \
   script="$PLUGIN_DIR/volume.sh" \
   --subscribe volume volume_change
 
@@ -125,36 +136,48 @@ sketchybar --add item volume right \
 sketchybar --add item network right \
   --set network update_freq=2 \
   icon="󰖩" \
-  icon.color=$BLUE \
+  icon.color=$SKY \
+  background.color=$SURFACE0 \
   script="$PLUGIN_DIR/network.sh"
 
-# 5. Player de Mídia / Spotify (Compacto e Interativo)
+# 5. Player de Mídia do Spotify (com Equalizador Animado e Botões)
 sketchybar --add item media.title right \
   --set media.title label="" \
-  label.color=$TEXT \
+  label.color=$GREEN \
+  background.color=$SURFACE0 \
   drawing=off \
   click_script="open -a Spotify"
 
 sketchybar --add item media.next right \
   --set media.next icon="󰒭" \
   icon.color=$TEXT \
+  background.drawing=off \
   drawing=off \
   click_script="osascript -e 'tell application \"Spotify\" to next track' 2>/dev/null; $PLUGIN_DIR/media.sh"
 
 sketchybar --add item media.play right \
   --set media.play icon="󰐊" \
   icon.color=$GREEN \
+  background.drawing=off \
   drawing=off \
   click_script="osascript -e 'tell application \"Spotify\" to playpause' 2>/dev/null; $PLUGIN_DIR/media.sh"
 
 sketchybar --add item media.prev right \
   --set media.prev icon="󰒮" \
   icon.color=$TEXT \
+  background.drawing=off \
   drawing=off \
   click_script="osascript -e 'tell application \"Spotify\" to previous track' 2>/dev/null; $PLUGIN_DIR/media.sh"
 
+sketchybar --add item media.logo right \
+  --set media.logo icon="" \
+  icon.color=$GREEN \
+  background.drawing=off \
+  drawing=off \
+  padding_right=2
+
 sketchybar --add item media_trigger right \
-  --set media_trigger drawing=off update_freq=3 \
+  --set media_trigger drawing=off update_freq=1 \
   script="$PLUGIN_DIR/media.sh" \
   --subscribe media_trigger media_change
 

@@ -9,16 +9,19 @@ fi
 
 if [ -n "$CHARGING" ]; then
   ICON="󰂄"
-elif [ "$PERCENTAGE" -ge 90 ]; then
+  COLOR=0xff89dceb # Cyan
+elif [ "$PERCENTAGE" -ge 80 ]; then
   ICON="󰁹"
-elif [ "$PERCENTAGE" -ge 70 ]; then
-  ICON="󰂀"
+  COLOR=0xffa6e3a1 # Green
 elif [ "$PERCENTAGE" -ge 50 ]; then
+  ICON="󰂀"
+  COLOR=0xff94e2d5 # Teal
+elif [ "$PERCENTAGE" -ge 20 ]; then
   ICON="󰁾"
-elif [ "$PERCENTAGE" -ge 30 ]; then
-  ICON="󰁼"
+  COLOR=0xfff9e2af # Yellow
 else
   ICON="󰁺"
+  COLOR=0xfff38ba8 # Red
 fi
 
-sketchybar --set "$NAME" icon="$ICON" label="${PERCENTAGE}%"
+sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%"
