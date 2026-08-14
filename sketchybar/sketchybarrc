@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 
 # ==============================================================================
-# SketchyBar - Clean, Minimal & High-Contrast Catppuccin Mocha
+# SketchyBar - Catppuccin Mocha Rice (Animated Mascot, Hover Popups & Dual-Tone)
 # ==============================================================================
 
 PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
 
-# Cores Catppuccin Mocha
+# Paleta Catppuccin Mocha
 CRUST=0xff11111b
 MANTLE=0xff181825
 BASE=0xff1e1e2e
@@ -14,8 +14,8 @@ SURFACE0=0xff313244
 SURFACE1=0xff45475a
 SURFACE2=0xff585b70
 TEXT=0xffcdd6f4
-LAVENDER=0xffb4befe
 MAUVE=0xffcba6f7
+LAVENDER=0xffb4befe
 BLUE=0xff89b4fa
 SAPPHIRE=0xff74c7ec
 SKY=0xff89dceb
@@ -23,13 +23,15 @@ TEAL=0xff94e2d5
 GREEN=0xffa6e3a1
 PEACH=0xfffab387
 YELLOW=0xfff9e2af
+PINK=0xfff5c2e7
 RED=0xfff38ba8
 TRANSPARENT=0x00000000
 
 BAR_BG=0xf2181825
 BAR_BORDER=0x44cba6f7
+POPUP_BG=0xfa1e1e2e
 
-# Configuração da Barra (topmost=off para a barra nativa do Mac sobrepor perfeitamente sem conflito)
+# Configuração da Barra
 sketchybar --bar \
   height=34 \
   color=$BAR_BG \
@@ -44,7 +46,7 @@ sketchybar --bar \
   padding_left=8 \
   padding_right=8
 
-# Estilo Padrão para os Itens
+# Estilo Padrão para Itens
 sketchybar --default \
   icon.font="JetBrainsMono Nerd Font:Bold:13.0" \
   label.font="JetBrainsMono Nerd Font:Bold:12.0" \
@@ -62,7 +64,7 @@ sketchybar --default \
   icon.padding_right=3
 
 # ==============================================================================
-# 🌟 LADO ESQUERDO:  Logo + Workspaces Inteligentes + App Ativo + IA
+# 🌟 LADO ESQUERDO:  Logo + Workspaces + App Ativo + IA + Mascote Animado
 # ==============================================================================
 
 # Logo Apple
@@ -84,7 +86,7 @@ for i in 1 2 3 4 5; do
     --subscribe space.$i space_change aerospace_workspace_change front_app_switched
 done
 
-# Aplicativo Ativo
+# Aplicativo Ativo (com ícone dedicado)
 sketchybar --add item front_app left \
   --set front_app icon.font="sketchybar-app-font:Regular:13.0" \
   icon.color=$SAPPHIRE \
@@ -101,8 +103,18 @@ sketchybar --add item ollama left \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/ollama.sh"
 
+# Mascote Animado (Arcade Pac-Man & Ghost)
+sketchybar --add item mascot left \
+  --set mascot update_freq=1 \
+  icon="" \
+  icon.drawing=off \
+  label.color=$YELLOW \
+  label.font="JetBrainsMono Nerd Font:Bold:13.0" \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/mascot.sh"
+
 # ==============================================================================
-# 🎵 LADO DIREITO: Spotify + Velocímetro + Hardware + Relógio
+# 🎵 LADO DIREITO: Spotify + Rede + Hardware + Relógio com Popups
 # ==============================================================================
 
 # 1. Relógio & Data (Extrema Direita)
@@ -114,15 +126,28 @@ sketchybar --add item clock right \
   script="$PLUGIN_DIR/clock.sh" \
   click_script="open -a Calendar"
 
-# 2. Bateria
+# 2. Bateria (com Hover Popup Funcional)
 sketchybar --add item battery right \
   --set battery update_freq=30 \
   icon="󰁹" \
   icon.color=$TEAL \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/battery.sh" \
-  click_script="open 'x-apple.systempreferences:com.apple.Battery-Settings.extension'" \
-  --subscribe battery power_source_change system_woke
+  click_script="sketchybar --set battery popup.drawing=toggle" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$TEAL \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=center \
+  popup.y_offset=8 \
+  --subscribe battery power_source_change system_woke mouse.entered mouse.exited mouse.exited.global
+
+# Sub-itens do Popup da Bateria
+sketchybar --add item battery.status popup.battery \
+  --set battery.status icon="󱐋" icon.color=$GREEN label="Bateria Saudável" label.color=$TEXT background.drawing=off
+
+sketchybar --add item battery.time popup.battery \
+  --set battery.time icon="󰥔" icon.color=$LAVENDER label="Calculando tempo..." label.color=$TEXT background.drawing=off
 
 # 3. Volume
 sketchybar --add item volume right \
@@ -134,16 +159,33 @@ sketchybar --add item volume right \
   click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'" \
   --subscribe volume volume_change
 
-# 4. Velocímetro de Rede
+# 4. Velocímetro de Rede (com Hover Popup Funcional)
 sketchybar --add item network right \
   --set network update_freq=2 \
   icon="󰖩" \
   icon.color=$SKY \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/network.sh" \
-  click_script="open 'x-apple.systempreferences:com.apple.wifi-settings-extension'"
+  click_script="sketchybar --set network popup.drawing=toggle" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$SKY \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=center \
+  popup.y_offset=8 \
+  --subscribe network mouse.entered mouse.exited mouse.exited.global
 
-# 5. Player de Mídia do Spotify (com Equalizador e Botões)
+# Sub-itens do Popup de Rede
+sketchybar --add item network.ssid popup.network \
+  --set network.ssid icon="󰖩" icon.color=$SKY label="Wi-Fi" label.color=$TEXT background.drawing=off
+
+sketchybar --add item network.ip popup.network \
+  --set network.ip icon="󰩠" icon.color=$TEAL label="IP: 127.0.0.1" label.color=$TEXT background.drawing=off
+
+sketchybar --add item network.up popup.network \
+  --set network.up icon="󰛳" icon.color=$LAVENDER label="Upload" label.color=$TEXT background.drawing=off
+
+# 5. Player de Mídia do Spotify (com Equalizador Animado e Botões)
 sketchybar --add item media.title right \
   --set media.title label="" \
   label.color=$GREEN \
