@@ -30,11 +30,11 @@ case "$SENDER" in
       COLOR=0xffa6e3a1 # Green
       STATUS_STR="Status: Online (Metal GPU)"
     else
-      MODEL="Off"
+      MODEL="Standby"
       VRAM_STR="0 GB"
-      LABEL="IA: Off"
-      COLOR=0xff6c7086
-      STATUS_STR="Status: Desconectado"
+      LABEL="IA: Standby"
+      COLOR=0xff94e2d5 # Teal
+      STATUS_STR="Status: Pronto para Uso"
     fi
 
     COUNT=$(echo "$MODELS" | grep -c . || echo 0)
@@ -43,6 +43,6 @@ case "$SENDER" in
                --set ollama.model label="Modelo: $MODEL" \
                --set ollama.vram label="VRAM: $VRAM_STR / 24GB" \
                --set ollama.status label="$STATUS_STR" \
-               --set ollama.count label="Modelos Instalados: $COUNT"
+               --set ollama.count label="Modelos: $COUNT instalados"
     ;;
 esac
