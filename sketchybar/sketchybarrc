@@ -106,7 +106,7 @@ sketchybar --add item front_app left \
   popup.background.corner_radius=8 \
   popup.align=left \
   popup.y_offset=1 \
-  --subscribe front_app front_app_switched mouse.entered mouse.exited.global
+  --subscribe front_app front_app_switched mouse.entered mouse.exited mouse.exited.global
 
 # Sub-itens do Menu Contextual por App
 sketchybar --add item front_app.a1 popup.front_app \
@@ -136,7 +136,7 @@ sketchybar --add item ollama left \
   popup.background.corner_radius=8 \
   popup.align=center \
   popup.y_offset=1 \
-  --subscribe ollama mouse.entered mouse.exited.global
+  --subscribe ollama mouse.entered mouse.exited mouse.exited.global
 
 # Sub-itens do Popup de IA
 sketchybar --add item ollama.model popup.ollama \
@@ -219,7 +219,7 @@ sketchybar --add item battery right \
   popup.background.corner_radius=8 \
   popup.align=center \
   popup.y_offset=1 \
-  --subscribe battery power_source_change system_woke mouse.entered mouse.exited.global
+  --subscribe battery power_source_change system_woke mouse.entered mouse.exited mouse.exited.global
 
 # Sub-itens do Popup da Bateria
 sketchybar --add item battery.status popup.battery \
@@ -252,7 +252,7 @@ sketchybar --add item network right \
   popup.background.corner_radius=8 \
   popup.align=center \
   popup.y_offset=1 \
-  --subscribe network mouse.entered mouse.exited.global
+  --subscribe network mouse.entered mouse.exited mouse.exited.global
 
 # Sub-itens do Popup de Rede
 sketchybar --add item network.ssid popup.network \
@@ -277,7 +277,7 @@ sketchybar --add item media.title right \
   popup.background.corner_radius=8 \
   popup.align=center \
   popup.y_offset=1 \
-  --subscribe media.title mouse.entered mouse.exited.global
+  --subscribe media.title mouse.entered mouse.exited mouse.exited.global
 
 # Sub-itens do Popup do Spotify
 sketchybar --add item media.artist popup.media.title \
