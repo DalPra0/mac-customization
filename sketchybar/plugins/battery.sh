@@ -29,14 +29,18 @@ if [ -z "$PERCENTAGE" ]; then
   exit 0
 fi
 
-if [ -n "$CHARGING" ]; then
+if [ "$LOW_POWER" = "1" ]; then
+  ICON="󰌪"
+  COLOR=0xfff9e2af # Amarelo Dourado Apple Low Power Mode
+  if [ -n "$CHARGING" ]; then
+    STATUS_TEXT="Carregando (Modo Economia)"
+  else
+    STATUS_TEXT="Modo Economia Ativo"
+  fi
+elif [ -n "$CHARGING" ]; then
   ICON="󰂄"
   COLOR=0xff89dceb
   STATUS_TEXT="Conectado à Tomada"
-elif [ "$LOW_POWER" = "1" ]; then
-  ICON="󰌪"
-  COLOR=0xfff9e2af # Amarelo Apple Low Power Mode
-  STATUS_TEXT="Modo Economia Ativo"
 elif [ "$PERCENTAGE" -ge 80 ]; then
   ICON="󰁹"
   COLOR=0xffa6e3a1
