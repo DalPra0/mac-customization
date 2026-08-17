@@ -34,8 +34,8 @@ if [ -n "$CHARGING" ]; then
   COLOR=0xff89dceb
   STATUS_TEXT="Conectado à Tomada"
 elif [ "$LOW_POWER" = "1" ]; then
-  ICON="󰁹"
-  COLOR=0xfff9e2af
+  ICON="󰌪"
+  COLOR=0xfff9e2af # Amarelo Apple Low Power Mode
   STATUS_TEXT="Modo Economia Ativo"
 elif [ "$PERCENTAGE" -ge 80 ]; then
   ICON="󰁹"
@@ -71,7 +71,7 @@ else
   LPM_COLOR=0xff6c7086
 fi
 
-sketchybar --set "$ITEM_NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%" \
+sketchybar --set "$ITEM_NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%" label.color="$COLOR" \
            --set battery.status label="$STATUS_TEXT" \
            --set battery.time label="$TIME_STR" \
            --set battery.lpm icon="$LPM_ICON" icon.color="$LPM_COLOR" label="$LPM_LABEL"
