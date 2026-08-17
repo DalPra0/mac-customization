@@ -130,6 +130,10 @@ sketchybar --add item ollama.status popup.ollama \
 sketchybar --add item ollama.count popup.ollama \
   --set ollama.count icon="󰏖" icon.color=$MAUVE label="Modelos: 3 instalados" label.color=$TEXT background.drawing=off
 
+sketchybar --add item ollama.stop popup.ollama \
+  --set ollama.stop icon="󰚌" icon.color=$RED label="Desligar IA (Liberar VRAM)" label.color=$RED background.drawing=off \
+  click_script="$PLUGIN_DIR/ollama.sh stop"
+
 sketchybar --add item ollama.lmstudio popup.ollama \
   --set ollama.lmstudio icon="󰍛" icon.color=$PEACH label="Abrir LM Studio" label.color=$TEXT background.drawing=off \
   click_script="open -a 'LM Studio'; sketchybar --set ollama popup.drawing=off"
@@ -137,6 +141,7 @@ sketchybar --add item ollama.lmstudio popup.ollama \
 sketchybar --add item ollama.webui popup.ollama \
   --set ollama.webui icon="🌐" icon.color=$SKY label="Abrir Open WebUI" label.color=$TEXT background.drawing=off \
   click_script="pgrep -f 'open-webui serve' >/dev/null || (open-webui serve >/dev/null 2>&1 &); sleep 2; open http://localhost:8080; sketchybar --set ollama popup.drawing=off"
+
 
 # Git Live Repo Tracker
 sketchybar --add item git left \
