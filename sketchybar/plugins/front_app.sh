@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 
-ICON_MAP_FN="$HOME/.config/sketchybar/plugins/icon_map.sh"
-
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set front_app popup.drawing=on
+    sketchybar --set ollama popup.drawing=off \
+               --set battery popup.drawing=off \
+               --set network popup.drawing=off \
+               --set media.title popup.drawing=off \
+               --set front_app popup.drawing=on
     exit 0
     ;;
   "mouse.exited"|"mouse.exited.global")
@@ -12,6 +14,8 @@ case "$SENDER" in
     exit 0
     ;;
 esac
+
+ICON_MAP_FN="$HOME/.config/sketchybar/plugins/icon_map.sh"
 
 APP_NAME="$INFO"
 if [ -z "$APP_NAME" ]; then
@@ -139,7 +143,7 @@ case "$APP_NAME" in
     ;;
 esac
 
-# Prepara os 4 botões contextuais de forma instantânea
+# Atualiza o item principal e as 4 ações contextuais
 sketchybar --set front_app icon="$ICON" label="$DISPLAY_NAME" \
            --set front_app.a1 icon="$A1_ICON" icon.color="$A1_COLOR" label="$A1_LABEL" click_script="$A1_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a2 icon="$A2_ICON" icon.color="$A2_COLOR" label="$A2_LABEL" click_script="$A2_CMD; sketchybar --set front_app popup.drawing=off" \
