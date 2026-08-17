@@ -92,14 +92,35 @@ for i in 1 2 3 4 5; do
     --subscribe space.$i space_change aerospace_workspace_change front_app_switched
 done
 
-# Aplicativo Ativo
+# Aplicativo Ativo (com Menu Inteligente Contextual)
 sketchybar --add item front_app left \
   --set front_app icon.font="sketchybar-app-font:Regular:13.0" \
   icon.color=$SAPPHIRE \
   background.color=$SURFACE1 \
   label.color=$TEXT \
   script="$PLUGIN_DIR/front_app.sh" \
-  --subscribe front_app front_app_switched
+  click_script="sketchybar --set front_app popup.drawing=toggle" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$SAPPHIRE \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=left \
+  popup.y_offset=1 \
+  --subscribe front_app front_app_switched mouse.entered mouse.exited.global
+
+# Sub-itens do Menu Contextual por App
+sketchybar --add item front_app.a1 popup.front_app \
+  --set front_app.a1 icon="⚡" label="Ação 1" label.color=$TEXT background.drawing=off
+
+sketchybar --add item front_app.a2 popup.front_app \
+  --set front_app.a2 icon="⚡" label="Ação 2" label.color=$TEXT background.drawing=off
+
+sketchybar --add item front_app.a3 popup.front_app \
+  --set front_app.a3 icon="⚡" label="Ação 3" label.color=$TEXT background.drawing=off
+
+sketchybar --add item front_app.a4 popup.front_app \
+  --set front_app.a4 icon="⚡" label="Ação 4" label.color=$TEXT background.drawing=off
+
 
 # Central de IA / Ollama (com Hover Popup Clicável)
 sketchybar --add item ollama left \
