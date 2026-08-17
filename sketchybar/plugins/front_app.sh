@@ -1,28 +1,19 @@
 #!/usr/bin/env bash
 
-ITEM_NAME="${NAME:-front_app}"
+ICON_MAP_FN="$HOME/.config/sketchybar/plugins/icon_map.sh"
 
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set ollama popup.drawing=off \
-               --set battery popup.drawing=off \
-               --set network popup.drawing=off \
-               --set media.title popup.drawing=off \
-               --set "$ITEM_NAME" popup.drawing=on
+    sketchybar --set front_app popup.drawing=on
     exit 0
     ;;
   "mouse.exited"|"mouse.exited.global")
-    sketchybar --set "$ITEM_NAME" popup.drawing=off
+    sketchybar --set front_app popup.drawing=off
     exit 0
     ;;
 esac
 
-ICON_MAP_FN="$HOME/.config/sketchybar/plugins/icon_map.sh"
-
 APP_NAME="$INFO"
-if [ -z "$APP_NAME" ]; then
-  APP_NAME=$(osascript -e 'tell application "System Events" to name of first process whose frontmost is true' 2>/dev/null)
-fi
 if [ -z "$APP_NAME" ]; then
   APP_NAME="Finder"
 fi
@@ -148,8 +139,8 @@ case "$APP_NAME" in
     ;;
 esac
 
-# Atualiza o item principal e as 4 ações contextuais
-sketchybar --set "$ITEM_NAME" icon="$ICON" label="$DISPLAY_NAME" \
+# Prepara os 4 botões contextuais de forma instantânea
+sketchybar --set front_app icon="$ICON" label="$DISPLAY_NAME" \
            --set front_app.a1 icon="$A1_ICON" icon.color="$A1_COLOR" label="$A1_LABEL" click_script="$A1_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a2 icon="$A2_ICON" icon.color="$A2_COLOR" label="$A2_LABEL" click_script="$A2_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a3 icon="$A3_ICON" icon.color="$A3_COLOR" label="$A3_LABEL" click_script="$A3_CMD; sketchybar --set front_app popup.drawing=off" \
