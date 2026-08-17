@@ -18,8 +18,10 @@ fi
 case "$SENDER" in
   "mouse.entered")
     sketchybar --set front_app popup.drawing=off \
+               --set git popup.drawing=off \
                --set battery popup.drawing=off \
                --set network popup.drawing=off \
+               --set volume popup.drawing=off \
                --set media.title popup.drawing=off \
                --set "$ITEM_NAME" popup.drawing=on
     COUNT=$(ollama list 2>/dev/null | tail -n +2 | grep -c . || echo 0)

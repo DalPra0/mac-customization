@@ -138,7 +138,7 @@ sketchybar --add item ollama left \
   popup.y_offset=1 \
   --subscribe ollama mouse.entered mouse.exited.global
 
-# Sub-itens do Popup de IA
+# Sub-itens do Popup de IA (Nerd Font Puros)
 sketchybar --add item ollama.model popup.ollama \
   --set ollama.model icon="󰚩" icon.color=$TEAL label="Modelo: Standby" label.color=$TEXT background.drawing=off
 
@@ -146,10 +146,10 @@ sketchybar --add item ollama.vram popup.ollama \
   --set ollama.vram icon="󰍛" icon.color=$SAPPHIRE label="VRAM: 0 GB / 24GB" label.color=$TEXT background.drawing=off
 
 sketchybar --add item ollama.status popup.ollama \
-  --set ollama.status icon="⚡" icon.color=$GREEN label="Status: Metal GPU" label.color=$TEXT background.drawing=off
+  --set ollama.status icon="󱐋" icon.color=$GREEN label="Status: Metal GPU" label.color=$TEXT background.drawing=off
 
 sketchybar --add item ollama.count popup.ollama \
-  --set ollama.count icon="󰏖" icon.color=$MAUVE label="Modelos: 3 instalados" label.color=$TEXT background.drawing=off
+  --set ollama.count icon="󰏖" icon.color=$MAUVE label="Modelos: 6 instalados" label.color=$TEXT background.drawing=off
 
 sketchybar --add item ollama.stop popup.ollama \
   --set ollama.stop icon="󰚌" icon.color=$RED label="Desligar IA (Liberar VRAM)" label.color=$RED background.drawing=off \
@@ -160,17 +160,48 @@ sketchybar --add item ollama.lmstudio popup.ollama \
   click_script="open -a 'LM Studio'; sketchybar --set ollama popup.drawing=off"
 
 sketchybar --add item ollama.webui popup.ollama \
-  --set ollama.webui icon="🌐" icon.color=$SKY label="Abrir Open WebUI" label.color=$TEXT background.drawing=off \
+  --set ollama.webui icon="󰖟" icon.color=$SKY label="Abrir Open WebUI" label.color=$TEXT background.drawing=off \
   click_script="pgrep -f 'open-webui serve' >/dev/null || (open-webui serve >/dev/null 2>&1 &); sleep 2; open http://localhost:8080; sketchybar --set ollama popup.drawing=off"
 
 
-# Git Live Repo Tracker
+# Git Live Repo Tracker com Menu de Ações Rápidas
 sketchybar --add item git left \
   --set git update_freq=15 \
   icon="" \
   icon.color=$MAUVE \
   background.color=$SURFACE0 \
-  script="$PLUGIN_DIR/git.sh"
+  script="$PLUGIN_DIR/git.sh" \
+  click_script="sketchybar --set git popup.drawing=toggle" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$MAUVE \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=left \
+  popup.y_offset=1 \
+  --subscribe git mouse.entered mouse.exited.global
+
+# Sub-itens do Card Git
+sketchybar --add item git.branch popup.git \
+  --set git.branch icon="" icon.color=$MAUVE label="Branch: main" label.color=$TEXT background.drawing=off
+
+sketchybar --add item git.status popup.git \
+  --set git.status icon="󰄬" icon.color=$GREEN label="Status: Sincronizado" label.color=$TEXT background.drawing=off
+
+sketchybar --add item git.push popup.git \
+  --set git.push icon="󰛃" icon.color=$BLUE label="Git Push (Enviar)" label.color=$TEXT background.drawing=off \
+  click_script="git -C $HOME/mac-customization push origin HEAD 2>/dev/null; sketchybar --set git popup.drawing=off; $PLUGIN_DIR/git.sh"
+
+sketchybar --add item git.pull popup.git \
+  --set git.pull icon="󰛀" icon.color=$PEACH label="Git Pull (Sincronizar)" label.color=$TEXT background.drawing=off \
+  click_script="git -C $HOME/mac-customization pull --rebase 2>/dev/null; sketchybar --set git popup.drawing=off; $PLUGIN_DIR/git.sh"
+
+sketchybar --add item git.copy popup.git \
+  --set git.copy icon="󰳆" icon.color=$YELLOW label="Copiar Hash do Commit" label.color=$TEXT background.drawing=off \
+  click_script="git -C $HOME/mac-customization rev-parse --short HEAD 2>/dev/null | tr -d '\n' | pbcopy; sketchybar --set git popup.drawing=off"
+
+sketchybar --add item git.open popup.git \
+  --set git.open icon="󰉋" icon.color=$SKY label="Abrir Pasta no Finder" label.color=$TEXT background.drawing=off \
+  click_script="open $HOME/mac-customization; sketchybar --set git popup.drawing=off"
 
 # Modo Cafeína / Anti-Sleep
 sketchybar --add item caffeine left \
@@ -193,7 +224,7 @@ sketchybar --add item warp left \
 
 
 # ==============================================================================
-# 🎵 LADO DIREITO: Spotify (com Popup) + Rede (com Popup) + Hardware + Relógio
+# 🎵 LADO DIREITO: Spotify (com Popup) + Rede (com Popup) + Volume + Relógio
 # ==============================================================================
 
 # 1. Relógio & Data (Extrema Direita)
@@ -228,17 +259,44 @@ sketchybar --add item battery.status popup.battery \
 sketchybar --add item battery.time popup.battery \
   --set battery.time icon="󰥔" icon.color=$LAVENDER label="Calculando tempo..." label.color=$TEXT background.drawing=off
 
-# 3. Volume
+# 3. Volume com Card de Controles Rápidos
 sketchybar --add item volume right \
   --set volume update_freq=5 \
   icon="󰕾" \
   icon.color=$PEACH \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/volume.sh" \
-  click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'" \
-  --subscribe volume volume_change
+  click_script="sketchybar --set volume popup.drawing=toggle" \
+  popup.background.color=$POPUP_BG \
+  popup.background.border_color=$PEACH \
+  popup.background.border_width=1 \
+  popup.background.corner_radius=8 \
+  popup.align=center \
+  popup.y_offset=1 \
+  --subscribe volume volume_change mouse.entered mouse.exited.global
 
-# 4. Velocímetro de Rede (com Hover Popup)
+# Sub-itens do Popup de Volume
+sketchybar --add item volume.mute popup.volume \
+  --set volume.mute icon="󰝟" icon.color=$RED label="Mutar / Desmutar" label.color=$TEXT background.drawing=off \
+  click_script="osascript -e 'set volume output muted not (output muted of (get volume settings))'; $PLUGIN_DIR/volume.sh"
+
+sketchybar --add item volume.v100 popup.volume \
+  --set volume.v100 icon="󰕾" icon.color=$GREEN label="Volume Máximo (100%)" label.color=$TEXT background.drawing=off \
+  click_script="osascript -e 'set volume output volume 100 -- without output muted'; $PLUGIN_DIR/volume.sh; sketchybar --set volume popup.drawing=off"
+
+sketchybar --add item volume.v70 popup.volume \
+  --set volume.v70 icon="󰖀" icon.color=$SKY label="Volume Ideal (70%)" label.color=$TEXT background.drawing=off \
+  click_script="osascript -e 'set volume output volume 70 -- without output muted'; $PLUGIN_DIR/volume.sh; sketchybar --set volume popup.drawing=off"
+
+sketchybar --add item volume.v30 popup.volume \
+  --set volume.v30 icon="󰕿" icon.color=$PEACH label="Volume Suave (30%)" label.color=$TEXT background.drawing=off \
+  click_script="osascript -e 'set volume output volume 30 -- without output muted'; $PLUGIN_DIR/volume.sh; sketchybar --set volume popup.drawing=off"
+
+sketchybar --add item volume.settings popup.volume \
+  --set volume.settings icon="󰒓" icon.color=$MAUVE label="Preferências de Som" label.color=$TEXT background.drawing=off \
+  click_script="open 'x-apple.systempreferences:com.apple.Sound-Settings.extension'; sketchybar --set volume popup.drawing=off"
+
+# 4. Velocímetro de Rede com Ações Rápidas
 sketchybar --add item network right \
   --set network update_freq=2 \
   icon="󰖩" \
@@ -259,10 +317,16 @@ sketchybar --add item network.ssid popup.network \
   --set network.ssid icon="󰖩" icon.color=$SKY label="Wi-Fi" label.color=$TEXT background.drawing=off
 
 sketchybar --add item network.ip popup.network \
-  --set network.ip icon="󰩠" icon.color=$TEAL label="IP: 127.0.0.1" label.color=$TEXT background.drawing=off
+  --set network.ip icon="󰩠" icon.color=$TEAL label="IP Local: (Copiar)" label.color=$TEXT background.drawing=off \
+  click_script="ipconfig getifaddr en0 2>/dev/null | tr -d '\n' | pbcopy; sketchybar --set network popup.drawing=off"
 
 sketchybar --add item network.up popup.network \
   --set network.up icon="󰛳" icon.color=$LAVENDER label="Upload" label.color=$TEXT background.drawing=off
+
+sketchybar --add item network.settings popup.network \
+  --set network.settings icon="󰒓" icon.color=$MAUVE label="Configurações de Rede" label.color=$TEXT background.drawing=off \
+  click_script="open 'x-apple.systempreferences:com.apple.Network-Settings.extension'; sketchybar --set network popup.drawing=off"
+
 
 # 5. Player de Mídia do Spotify (com Equalizador Animado e Hover Popup de Álbum)
 sketchybar --add item media.title right \

@@ -6,14 +6,16 @@ case "$SENDER" in
   "mouse.entered")
     sketchybar --set front_app popup.drawing=off \
                --set ollama popup.drawing=off \
+               --set git popup.drawing=off \
                --set battery popup.drawing=off \
+               --set volume popup.drawing=off \
                --set media.title popup.drawing=off \
                --set "$ITEM_NAME" popup.drawing=on
     IP_LOCAL=$(ipconfig getifaddr en0 2>/dev/null || echo "127.0.0.1")
     SSID=$(networksetup -getairportnetwork en0 2>/dev/null | awk -F': ' '{print $2}')
     if [ -z "$SSID" ] || [[ "$SSID" == *"not associated"* ]]; then SSID="Desconectado"; fi
     sketchybar --set network.ssid label="Wi-Fi: $SSID" \
-               --set network.ip label="IP: $IP_LOCAL"
+               --set network.ip label="IP Local: $IP_LOCAL (Copiar)"
     exit 0
     ;;
   "mouse.exited"|"mouse.exited.global")

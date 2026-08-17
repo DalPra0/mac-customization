@@ -11,7 +11,7 @@ Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { _ in
     let mouse = NSEvent.mouseLocation
     let distFromTop = screen.frame.maxY - mouse.y
     
-    // 1. Auto-hide SketchyBar when mouse touches top 10px
+    // 1. Auto-hide SketchyBar when mouse touches top 10px (native macOS menu bar)
     if distFromTop <= triggerHeight && !isHidden {
         isHidden = true
         let task = Process()
@@ -36,8 +36,10 @@ Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { _ in
         task.arguments = [
             "--set", "front_app", "popup.drawing=off",
             "--set", "ollama", "popup.drawing=off",
+            "--set", "git", "popup.drawing=off",
             "--set", "battery", "popup.drawing=off",
             "--set", "network", "popup.drawing=off",
+            "--set", "volume", "popup.drawing=off",
             "--set", "media.title", "popup.drawing=off"
         ]
         task.launch()

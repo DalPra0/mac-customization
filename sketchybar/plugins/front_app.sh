@@ -3,8 +3,10 @@
 case "$SENDER" in
   "mouse.entered")
     sketchybar --set ollama popup.drawing=off \
+               --set git popup.drawing=off \
                --set battery popup.drawing=off \
                --set network popup.drawing=off \
+               --set volume popup.drawing=off \
                --set media.title popup.drawing=off \
                --set front_app popup.drawing=on
     exit 0
@@ -34,116 +36,117 @@ if [ ${#DISPLAY_NAME} -gt 14 ]; then
   DISPLAY_NAME="${DISPLAY_NAME:0:12}…"
 fi
 
-# Cores
+# Cores Catppuccin Mocha
 MAUVE=0xffcba6f7
 GREEN=0xffa6e3a1
 BLUE=0xff89b4fa
 PEACH=0xfffab387
 YELLOW=0xfff9e2af
 RED=0xfff38ba8
+TEAL=0xff94e2d5
 TEXT=0xffcdd6f4
 
 case "$APP_NAME" in
   *"Xcode"*)
-    A1_ICON="🔨" A1_LABEL="Compilar & Rodar (⌘R)" A1_COLOR=$GREEN
+    A1_ICON="󰐊" A1_LABEL="Compilar & Rodar (⌘R)" A1_COLOR=$GREEN
     A1_CMD="osascript -e 'tell application \"Xcode\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using command down'"
 
-    A2_ICON="🧪" A2_LABEL="Rodar Testes (⌘U)" A2_COLOR=$BLUE
+    A2_ICON="󰙨" A2_LABEL="Rodar Testes (⌘U)" A2_COLOR=$BLUE
     A2_CMD="osascript -e 'tell application \"Xcode\" to activate' -e 'tell application \"System Events\" to keystroke \"u\" using command down'"
 
-    A3_ICON="🧹" A3_LABEL="Clean Build (⇧⌘K)" A3_COLOR=$YELLOW
+    A3_ICON="󰃢" A3_LABEL="Clean Build (⇧⌘K)" A3_COLOR=$YELLOW
     A3_CMD="osascript -e 'tell application \"Xcode\" to activate' -e 'tell application \"System Events\" to keystroke \"k\" using {command down, shift down}'"
 
-    A4_ICON="🛑" A4_LABEL="Parar Execução (⌘.)" A4_COLOR=$RED
+    A4_ICON="󰓛" A4_LABEL="Parar Execução (⌘.)" A4_COLOR=$RED
     A4_CMD="osascript -e 'tell application \"Xcode\" to activate' -e 'tell application \"System Events\" to keystroke \".\" using command down'"
     ;;
 
   *"Zen"*|*"Safari"*|*"Chrome"*|*"Arc"*|*"Brave"*|*"Firefox"*)
-    A1_ICON="📋" A1_LABEL="Copiar Link da Aba" A1_COLOR=$BLUE
+    A1_ICON="󰅪" A1_LABEL="Copiar Link da Aba" A1_COLOR=$BLUE
     A1_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"l\" using command down' -e 'delay 0.1' -e 'tell application \"System Events\" to keystroke \"c\" using command down'"
 
-    A2_ICON="🔄" A2_LABEL="Hard Reload (⇧⌘R)" A2_COLOR=$GREEN
+    A2_ICON="󰑐" A2_LABEL="Hard Reload (⇧⌘R)" A2_COLOR=$GREEN
     A2_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using {command down, shift down}'"
 
-    A3_ICON="🕵️" A3_LABEL="Janela Privada" A3_COLOR=$MAUVE
+    A3_ICON="󰈮" A3_LABEL="Janela Privada" A3_COLOR=$MAUVE
     A3_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"p\" using {command down, shift down}'"
 
-    A4_ICON="🛠️" A4_LABEL="Inspecionar (⌥⌘I)" A4_COLOR=$PEACH
+    A4_ICON="󰘐" A4_LABEL="Inspecionar (⌥⌘I)" A4_COLOR=$PEACH
     A4_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"i\" using {command down, option down}'"
     ;;
 
   *"Cursor"*|*"Antigravity"*|*"Zed"*|*"Code"*|*"Visual Studio Code"*)
-    A1_ICON="🔍" A1_LABEL="Buscar Arquivo (⌘P)" A1_COLOR=$BLUE
+    A1_ICON="󰈞" A1_LABEL="Buscar Arquivo (⌘P)" A1_COLOR=$BLUE
     A1_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"p\" using command down'"
 
-    A2_ICON="⚡" A2_LABEL="Command Palette (⇧⌘P)" A2_COLOR=$MAUVE
+    A2_ICON="󰘳" A2_LABEL="Command Palette (⇧⌘P)" A2_COLOR=$MAUVE
     A2_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"p\" using {command down, shift down}'"
 
-    A3_ICON="💬" A3_LABEL="AI Chat (⌘L)" A3_COLOR=$GREEN
+    A3_ICON="󱙺" A3_LABEL="AI Chat (⌘L)" A3_COLOR=$TEAL
     A3_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"l\" using command down'"
 
-    A4_ICON="💻" A4_LABEL="Alternar Terminal" A4_COLOR=$PEACH
+    A4_ICON="󰆍" A4_LABEL="Alternar Terminal" A4_COLOR=$PEACH
     A4_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to key code 50 using control down'"
     ;;
 
   *"Ghostty"*|*"Warp"*|*"Terminal"*|*"iTerm"*)
-    A1_ICON="🆕" A1_LABEL="Nova Aba (⌘T)" A1_COLOR=$GREEN
+    A1_ICON="󰐕" A1_LABEL="Nova Aba (⌘T)" A1_COLOR=$GREEN
     A1_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"t\" using command down'"
 
-    A2_ICON="🧹" A2_LABEL="Limpar Terminal (⌘K)" A2_COLOR=$YELLOW
+    A2_ICON="󰃢" A2_LABEL="Limpar Terminal (⌘K)" A2_COLOR=$YELLOW
     A2_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"k\" using command down'"
 
-    A3_ICON="🗔" A3_LABEL="Split Vertical (⌘D)" A3_COLOR=$BLUE
+    A3_ICON="󰤼" A3_LABEL="Split Vertical (⌘D)" A3_COLOR=$BLUE
     A3_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"d\" using command down'"
 
-    A4_ICON="🐙" A4_LABEL="Git Status Rápido" A4_COLOR=$MAUVE
+    A4_ICON="" A4_LABEL="Git Status Rápido" A4_COLOR=$MAUVE
     A4_CMD="osascript -e 'tell application \"$APP_NAME\" to activate' -e 'tell application \"System Events\" to keystroke \"git status\"' -e 'tell application \"System Events\" to key code 36'"
     ;;
 
   *"Spotify"*)
-    A1_ICON="💚" A1_LABEL="Curtir Música Atual" A1_COLOR=$GREEN
+    A1_ICON="󰋑" A1_LABEL="Curtir Música Atual" A1_COLOR=$GREEN
     A1_CMD="osascript -e 'tell application \"Spotify\" to activate' -e 'tell application \"System Events\" to keystroke \"s\" using {command down, shift down}'"
 
-    A2_ICON="🔀" A2_LABEL="Modo Aleatório (Shuffle)" A2_COLOR=$BLUE
+    A2_ICON="󰒝" A2_LABEL="Modo Aleatório (Shuffle)" A2_COLOR=$BLUE
     A2_CMD="osascript -e 'tell application \"Spotify\" to set shuffling to not shuffling'"
 
-    A3_ICON="🔁" A3_LABEL="Modo Repetir (Repeat)" A3_COLOR=$MAUVE
+    A3_ICON="󰑖" A3_LABEL="Modo Repetir (Repeat)" A3_COLOR=$MAUVE
     A3_CMD="osascript -e 'tell application \"Spotify\" to set repeating to not repeating'"
 
-    A4_ICON="⏭️" A4_LABEL="Próxima Faixa" A4_COLOR=$PEACH
+    A4_ICON="󰒭" A4_LABEL="Próxima Faixa" A4_COLOR=$PEACH
     A4_CMD="osascript -e 'tell application \"Spotify\" to next track'"
     ;;
 
   *"Finder"*)
-    A1_ICON="⬇️" A1_LABEL="Abrir Downloads" A1_COLOR=$BLUE
+    A1_ICON="󰉍" A1_LABEL="Abrir Downloads" A1_COLOR=$BLUE
     A1_CMD="open ~/Downloads"
 
-    A2_ICON="🏠" A2_LABEL="Pasta do Usuário (~)" A2_COLOR=$MAUVE
+    A2_ICON="󱂵" A2_LABEL="Pasta do Usuário (~)" A2_COLOR=$MAUVE
     A2_CMD="open ~"
 
-    A3_ICON="👁️" A3_LABEL="Arquivos Ocultos (⇧⌘.)" A3_COLOR=$PEACH
+    A3_ICON="󰈈" A3_LABEL="Arquivos Ocultos (⇧⌘.)" A3_COLOR=$PEACH
     A3_CMD="osascript -e 'tell application \"Finder\" to activate' -e 'tell application \"System Events\" to keystroke \".\" using {command down, shift down}'"
 
-    A4_ICON="🗑️" A4_LABEL="Esvaziar Lixeira" A4_COLOR=$RED
+    A4_ICON="󰩹" A4_LABEL="Esvaziar Lixeira" A4_COLOR=$RED
     A4_CMD="osascript -e 'tell application \"Finder\" to empty trash'"
     ;;
 
   *)
-    A1_ICON="ℹ️" A1_LABEL="App: $APP_NAME" A1_COLOR=$MAUVE
+    A1_ICON="󰘔" A1_LABEL="App: $APP_NAME" A1_COLOR=$MAUVE
     A1_CMD=""
 
-    A2_ICON="🗔" A2_LABEL="Ocultar Janela (⌘H)" A2_COLOR=$BLUE
+    A2_ICON="󰖯" A2_LABEL="Ocultar Janela (⌘H)" A2_COLOR=$BLUE
     A2_CMD="osascript -e 'tell application \"System Events\" to keystroke \"h\" using command down'"
 
-    A3_ICON="🔍" A3_LABEL="Localizar no Finder" A3_COLOR=$PEACH
+    A3_ICON="󰍉" A3_LABEL="Localizar no Finder" A3_COLOR=$PEACH
     A3_CMD="open -R \"/Applications/$APP_NAME.app\" 2>/dev/null || true"
 
-    A4_ICON="❌" A4_LABEL="Encerrar App (⌘Q)" A4_COLOR=$RED
+    A4_ICON="󰅙" A4_LABEL="Encerrar App (⌘Q)" A4_COLOR=$RED
     A4_CMD="osascript -e 'tell application \"$APP_NAME\" to quit'"
     ;;
 esac
 
-# Atualiza o item principal e as 4 ações contextuais
+# Atualiza o item principal e as 4 ações contextuais com ícones Nerd Font puros
 sketchybar --set front_app icon="$ICON" label="$DISPLAY_NAME" \
            --set front_app.a1 icon="$A1_ICON" icon.color="$A1_COLOR" label="$A1_LABEL" click_script="$A1_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a2 icon="$A2_ICON" icon.color="$A2_COLOR" label="$A2_LABEL" click_script="$A2_CMD; sketchybar --set front_app popup.drawing=off" \
