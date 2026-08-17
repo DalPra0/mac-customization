@@ -3,13 +3,14 @@
 case "$SENDER" in
   "mouse.entered")
     sketchybar --set "$NAME" popup.drawing=on
+    COUNT=$(ollama list 2>/dev/null | tail -n +2 | grep -c . || echo 0)
+    sketchybar --set ollama.count label="Modelos: $COUNT instalados"
     ;;
   "mouse.exited.global")
     sketchybar --set "$NAME" popup.drawing=off
     ;;
   *)
-    OLLAMA_PS=$(curl -s --connect-timeout 0.5 http://localhost:11434/api/ps 2>/dev/null)
-    MODELS=$(ollama list 2>/dev/null | tail -n +2 | awk '{print $1}')
+    OLLAMA_PS=$(curl -s --connect-timeout 0.2 http://localhost:11434/api/ps 2>/dev/null)
 
     if [ -n "$OLLAMA_PS" ] && [[ "$OLLAMA_PS" != *"offline"* ]]; then
       MODEL=$(echo "$OLLAMA_PS" | grep -o '"name":"[^"]*"' | head -1 | cut -d'"' -f4 | cut -d':' -f1)
@@ -37,12 +38,9 @@ case "$SENDER" in
       STATUS_STR="Status: Pronto para Uso"
     fi
 
-    COUNT=$(echo "$MODELS" | grep -c . || echo 0)
-
     sketchybar --set "$NAME" icon="󱙺" icon.color="$COLOR" label="$LABEL" \
                --set ollama.model label="Modelo: $MODEL" \
                --set ollama.vram label="VRAM: $VRAM_STR / 24GB" \
-               --set ollama.status label="$STATUS_STR" \
-               --set ollama.count label="Modelos: $COUNT instalados"
+               --set ollama.status label="$STATUS_STR"
     ;;
 esac

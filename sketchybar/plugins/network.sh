@@ -3,6 +3,11 @@
 case "$SENDER" in
   "mouse.entered")
     sketchybar --set "$NAME" popup.drawing=on
+    IP_LOCAL=$(ipconfig getifaddr en0 2>/dev/null || echo "127.0.0.1")
+    SSID=$(networksetup -getairportnetwork en0 2>/dev/null | awk -F': ' '{print $2}')
+    if [ -z "$SSID" ] || [[ "$SSID" == *"not associated"* ]]; then SSID="Desconectado"; fi
+    sketchybar --set network.ssid label="Wi-Fi: $SSID" \
+               --set network.ip label="IP: $IP_LOCAL"
     ;;
   "mouse.exited.global")
     sketchybar --set "$NAME" popup.drawing=off
@@ -52,13 +57,7 @@ case "$SENDER" in
     echo "$OUT_BYTES" > "$UPFILE"
     echo "$NOW" > "$TIMEFILE"
 
-    IP_LOCAL=$(ipconfig getifaddr en0 2>/dev/null || echo "127.0.0.1")
-    SSID=$(networksetup -getairportnetwork en0 2>/dev/null | awk -F': ' '{print $2}')
-    if [ -z "$SSID" ] || [[ "$SSID" == *"not associated"* ]]; then SSID="Desconectado"; fi
-
     sketchybar --set "$NAME" label="↓$DOWN_STR" \
-               --set network.ssid label="Wi-Fi: $SSID" \
-               --set network.ip label="IP: $IP_LOCAL" \
                --set network.up label="Upload: ↑$UP_STR/s"
     ;;
 esac
