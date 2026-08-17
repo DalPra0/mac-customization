@@ -155,6 +155,16 @@ sketchybar --add item caffeine left \
   script="$PLUGIN_DIR/caffeine.sh" \
   click_script="$PLUGIN_DIR/caffeine.sh toggle"
 
+# Cloudflare WARP (1 Clique para Conectar/Desconectar)
+sketchybar --add item warp left \
+  --set warp update_freq=5 \
+  icon="󰒄" \
+  icon.color=$PEACH \
+  background.color=$SURFACE0 \
+  script="$PLUGIN_DIR/warp.sh" \
+  click_script="$PLUGIN_DIR/warp.sh toggle"
+
+
 # ==============================================================================
 # 🎵 LADO DIREITO: Spotify (com Popup) + Rede (com Popup) + Hardware + Relógio
 # ==============================================================================
