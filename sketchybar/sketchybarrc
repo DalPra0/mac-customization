@@ -227,14 +227,14 @@ sketchybar --add item warp left \
 # 🎵 LADO DIREITO: Spotify (com Popup) + Rede (com Popup) + Volume + Relógio
 # ==============================================================================
 
-# 1. Relógio & Data (Extrema Direita)
+# 1. Relógio & Data (Extrema Direita - 1 Clique abre o Itsycal)
 sketchybar --add item clock right \
   --set clock update_freq=10 \
   icon="󰥔" \
   icon.color=$MAUVE \
   background.color=$SURFACE1 \
   script="$PLUGIN_DIR/clock.sh" \
-  click_script="open -a Calendar"
+  click_script="open -a Itsycal"
 
 # 2. Bateria (com Hover Popup)
 sketchybar --add item battery right \
@@ -259,7 +259,11 @@ sketchybar --add item battery.status popup.battery \
 sketchybar --add item battery.time popup.battery \
   --set battery.time icon="󰥔" icon.color=$LAVENDER label="Calculando tempo..." label.color=$TEXT background.drawing=off
 
-# 3. Volume com Card de Controles Rápidos
+sketchybar --add item battery.lpm popup.battery \
+  --set battery.lpm icon="󰌪" icon.color=$YELLOW label="Economia de Energia" label.color=$TEXT background.drawing=off \
+  click_script="osascript -e 'do shell script \"pmset -a lowpowermode \" & (if (do shell script \"pmset -g | grep lowpowermode\") contains \"1\" then \"0\" else \"1\") with administrator privileges'; $PLUGIN_DIR/battery.sh; sketchybar --set battery popup.drawing=off"
+
+# 3. Volume com Card de Controles Rápidos & Barra Visual
 sketchybar --add item volume right \
   --set volume update_freq=5 \
   icon="󰕾" \
@@ -276,9 +280,13 @@ sketchybar --add item volume right \
   --subscribe volume volume_change mouse.entered mouse.exited.global
 
 # Sub-itens do Popup de Volume
+sketchybar --add item volume.bar popup.volume \
+  --set volume.bar icon="󰕾" icon.color=$PEACH label="[████████░░] 80%" label.color=$TEXT background.drawing=off
+
 sketchybar --add item volume.mute popup.volume \
   --set volume.mute icon="󰝟" icon.color=$RED label="Mutar / Desmutar" label.color=$TEXT background.drawing=off \
   click_script="osascript -e 'set volume output muted not (output muted of (get volume settings))'; $PLUGIN_DIR/volume.sh"
+
 
 sketchybar --add item volume.v100 popup.volume \
   --set volume.v100 icon="󰕾" icon.color=$GREEN label="Volume Máximo (100%)" label.color=$TEXT background.drawing=off \

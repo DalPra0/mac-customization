@@ -26,6 +26,7 @@ if [ "$MUTED" = "true" ] || [ "$VOLUME" -eq 0 ]; then
   ICON="󰝟"
   COLOR=0xff6c7086
   MUTE_LABEL="Desmutar Áudio"
+  BAR_STR="[░░░░░░░░░░] 0% (Mudo)"
 elif [ "$VOLUME" -lt 30 ]; then
   ICON="󰕿"
   COLOR=0xfffab387
@@ -40,5 +41,15 @@ else
   MUTE_LABEL="Mutar Áudio"
 fi
 
+if [ "$MUTED" != "true" ] && [ "$VOLUME" -gt 0 ]; then
+  FULL_BLOCKS=$(( VOLUME / 10 ))
+  EMPTY_BLOCKS=$(( 10 - FULL_BLOCKS ))
+  BAR=""
+  for ((i=0; i<FULL_BLOCKS; i++)); do BAR="${BAR}█"; done
+  for ((i=0; i<EMPTY_BLOCKS; i++)); do BAR="${BAR}░"; done
+  BAR_STR="[$BAR] ${VOLUME}%"
+fi
+
 sketchybar --set "$ITEM_NAME" icon="$ICON" icon.color="$COLOR" label="${VOLUME}%" \
+           --set volume.bar label="$BAR_STR" \
            --set volume.mute label="$MUTE_LABEL"

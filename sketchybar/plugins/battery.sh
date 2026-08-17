@@ -6,7 +6,10 @@ case "$SENDER" in
   "mouse.entered")
     sketchybar --set front_app popup.drawing=off \
                --set ollama popup.drawing=off \
+               --set git popup.drawing=off \
+               --set battery popup.drawing=off \
                --set network popup.drawing=off \
+               --set volume popup.drawing=off \
                --set media.title popup.drawing=off \
                --set "$ITEM_NAME" popup.drawing=on
     exit 0
@@ -20,6 +23,7 @@ esac
 PERCENTAGE=$(pmset -g batt | grep -Eo "\d+%" | head -1 | tr -d '%')
 CHARGING=$(pmset -g batt | grep 'AC Power')
 TIME_LEFT=$(pmset -g batt | grep -Eo "\d+:\d+" | head -1)
+LOW_POWER=$(pmset -g | grep lowpowermode | awk '{print $2}')
 
 if [ -z "$PERCENTAGE" ]; then
   exit 0
@@ -29,6 +33,10 @@ if [ -n "$CHARGING" ]; then
   ICON="󰂄"
   COLOR=0xff89dceb
   STATUS_TEXT="Conectado à Tomada"
+elif [ "$LOW_POWER" = "1" ]; then
+  ICON="󰁹"
+  COLOR=0xfff9e2af
+  STATUS_TEXT="Modo Economia Ativo"
 elif [ "$PERCENTAGE" -ge 80 ]; then
   ICON="󰁹"
   COLOR=0xffa6e3a1
@@ -53,6 +61,17 @@ else
   TIME_STR="100% / Carregado"
 fi
 
+if [ "$LOW_POWER" = "1" ]; then
+  LPM_ICON="󰌪"
+  LPM_LABEL="Economia de Energia: [LIGADO]"
+  LPM_COLOR=0xfff9e2af
+else
+  LPM_ICON="󰌪"
+  LPM_LABEL="Economia de Energia: [DESLIGADO]"
+  LPM_COLOR=0xff6c7086
+fi
+
 sketchybar --set "$ITEM_NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%" \
            --set battery.status label="$STATUS_TEXT" \
-           --set battery.time label="$TIME_STR"
+           --set battery.time label="$TIME_STR" \
+           --set battery.lpm icon="$LPM_ICON" icon.color="$LPM_COLOR" label="$LPM_LABEL"
