@@ -157,12 +157,13 @@ sketchybar --add item caffeine left \
 
 # Cloudflare WARP (1 Clique para Conectar/Desconectar)
 sketchybar --add item warp left \
-  --set warp update_freq=5 \
+  --set warp update_freq=2 \
   icon="󰒄" \
   icon.color=$PEACH \
   background.color=$SURFACE0 \
   script="$PLUGIN_DIR/warp.sh" \
   click_script="$PLUGIN_DIR/warp.sh toggle"
+
 
 
 # ==============================================================================
