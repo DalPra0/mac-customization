@@ -4,14 +4,18 @@ ITEM_NAME="${NAME:-network}"
 
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set "$ITEM_NAME" popup.drawing=on
+    sketchybar --set front_app popup.drawing=off \
+               --set ollama popup.drawing=off \
+               --set battery popup.drawing=off \
+               --set media.title popup.drawing=off \
+               --set "$ITEM_NAME" popup.drawing=on
     IP_LOCAL=$(ipconfig getifaddr en0 2>/dev/null || echo "127.0.0.1")
     SSID=$(networksetup -getairportnetwork en0 2>/dev/null | awk -F': ' '{print $2}')
     if [ -z "$SSID" ] || [[ "$SSID" == *"not associated"* ]]; then SSID="Desconectado"; fi
     sketchybar --set network.ssid label="Wi-Fi: $SSID" \
                --set network.ip label="IP: $IP_LOCAL"
     ;;
-  "mouse.exited.global")
+  "mouse.exited"|"mouse.exited.global")
     sketchybar --set "$ITEM_NAME" popup.drawing=off
     ;;
   *)

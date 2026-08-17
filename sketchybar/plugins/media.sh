@@ -2,7 +2,11 @@
 
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set media.title popup.drawing=on
+    sketchybar --set front_app popup.drawing=off \
+               --set ollama popup.drawing=off \
+               --set battery popup.drawing=off \
+               --set network popup.drawing=off \
+               --set media.title popup.drawing=on
     ;;
   "mouse.exited"|"mouse.exited.global")
     sketchybar --set media.title popup.drawing=off
@@ -17,7 +21,7 @@ case "$SENDER" in
       exit 0
     fi
 
-    # Single atomic osascript call to fetch all properties at once (75% faster, zero CPU spike)
+    # Single atomic osascript call to fetch all properties at once
     SPOTIFY_INFO=$(osascript -e '
       tell application "Spotify"
         if it is running then

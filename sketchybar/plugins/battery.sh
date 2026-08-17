@@ -4,9 +4,13 @@ ITEM_NAME="${NAME:-battery}"
 
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set "$ITEM_NAME" popup.drawing=on
+    sketchybar --set front_app popup.drawing=off \
+               --set ollama popup.drawing=off \
+               --set network popup.drawing=off \
+               --set media.title popup.drawing=off \
+               --set "$ITEM_NAME" popup.drawing=on
     ;;
-  "mouse.exited.global")
+  "mouse.exited"|"mouse.exited.global")
     sketchybar --set "$ITEM_NAME" popup.drawing=off
     ;;
   *)

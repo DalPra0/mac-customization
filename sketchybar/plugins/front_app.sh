@@ -27,9 +27,14 @@ sketchybar --set "$ITEM_NAME" icon="$ICON" label="$DISPLAY_NAME"
 
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set "$ITEM_NAME" popup.drawing=on
+    # Garante exclusividade total: fecha outros popups antes de abrir este
+    sketchybar --set ollama popup.drawing=off \
+               --set battery popup.drawing=off \
+               --set network popup.drawing=off \
+               --set media.title popup.drawing=off \
+               --set "$ITEM_NAME" popup.drawing=on
     ;;
-  "mouse.exited.global")
+  "mouse.exited"|"mouse.exited.global")
     sketchybar --set "$ITEM_NAME" popup.drawing=off
     ;;
 esac
