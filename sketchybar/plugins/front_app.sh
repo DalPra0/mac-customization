@@ -1,7 +1,23 @@
 #!/usr/bin/env bash
 
-ICON_MAP_FN="$HOME/.config/sketchybar/plugins/icon_map.sh"
 ITEM_NAME="${NAME:-front_app}"
+
+case "$SENDER" in
+  "mouse.entered")
+    sketchybar --set ollama popup.drawing=off \
+               --set battery popup.drawing=off \
+               --set network popup.drawing=off \
+               --set media.title popup.drawing=off \
+               --set "$ITEM_NAME" popup.drawing=on
+    exit 0
+    ;;
+  "mouse.exited"|"mouse.exited.global")
+    sketchybar --set "$ITEM_NAME" popup.drawing=off
+    exit 0
+    ;;
+esac
+
+ICON_MAP_FN="$HOME/.config/sketchybar/plugins/icon_map.sh"
 
 APP_NAME="$INFO"
 if [ -z "$APP_NAME" ]; then
@@ -22,22 +38,6 @@ DISPLAY_NAME="$APP_NAME"
 if [ ${#DISPLAY_NAME} -gt 14 ]; then
   DISPLAY_NAME="${DISPLAY_NAME:0:12}…"
 fi
-
-sketchybar --set "$ITEM_NAME" icon="$ICON" label="$DISPLAY_NAME"
-
-case "$SENDER" in
-  "mouse.entered")
-    # Garante exclusividade total: fecha outros popups antes de abrir este
-    sketchybar --set ollama popup.drawing=off \
-               --set battery popup.drawing=off \
-               --set network popup.drawing=off \
-               --set media.title popup.drawing=off \
-               --set "$ITEM_NAME" popup.drawing=on
-    ;;
-  "mouse.exited"|"mouse.exited.global")
-    sketchybar --set "$ITEM_NAME" popup.drawing=off
-    ;;
-esac
 
 # Cores
 MAUVE=0xffcba6f7
@@ -148,8 +148,9 @@ case "$APP_NAME" in
     ;;
 esac
 
-# Atualiza as 4 Ações Contextuais no Popup
-sketchybar --set front_app.a1 icon="$A1_ICON" icon.color="$A1_COLOR" label="$A1_LABEL" click_script="$A1_CMD; sketchybar --set front_app popup.drawing=off" \
+# Atualiza o item principal e as 4 ações contextuais
+sketchybar --set "$ITEM_NAME" icon="$ICON" label="$DISPLAY_NAME" \
+           --set front_app.a1 icon="$A1_ICON" icon.color="$A1_COLOR" label="$A1_LABEL" click_script="$A1_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a2 icon="$A2_ICON" icon.color="$A2_COLOR" label="$A2_LABEL" click_script="$A2_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a3 icon="$A3_ICON" icon.color="$A3_COLOR" label="$A3_LABEL" click_script="$A3_CMD; sketchybar --set front_app popup.drawing=off" \
            --set front_app.a4 icon="$A4_ICON" icon.color="$A4_COLOR" label="$A4_LABEL" click_script="$A4_CMD; sketchybar --set front_app popup.drawing=off"
