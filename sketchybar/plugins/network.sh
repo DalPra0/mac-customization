@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 
+ITEM_NAME="${NAME:-network}"
+
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set "$NAME" popup.drawing=on
+    sketchybar --set "$ITEM_NAME" popup.drawing=on
     IP_LOCAL=$(ipconfig getifaddr en0 2>/dev/null || echo "127.0.0.1")
     SSID=$(networksetup -getairportnetwork en0 2>/dev/null | awk -F': ' '{print $2}')
     if [ -z "$SSID" ] || [[ "$SSID" == *"not associated"* ]]; then SSID="Desconectado"; fi
@@ -10,7 +12,7 @@ case "$SENDER" in
                --set network.ip label="IP: $IP_LOCAL"
     ;;
   "mouse.exited.global")
-    sketchybar --set "$NAME" popup.drawing=off
+    sketchybar --set "$ITEM_NAME" popup.drawing=off
     ;;
   *)
     UPFILE="/tmp/sketchybar_net_up"
@@ -57,7 +59,7 @@ case "$SENDER" in
     echo "$OUT_BYTES" > "$UPFILE"
     echo "$NOW" > "$TIMEFILE"
 
-    sketchybar --set "$NAME" label="↓$DOWN_STR" \
+    sketchybar --set "$ITEM_NAME" label="↓$DOWN_STR" \
                --set network.up label="Upload: ↑$UP_STR/s"
     ;;
 esac

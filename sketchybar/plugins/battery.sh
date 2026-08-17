@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 
+ITEM_NAME="${NAME:-battery}"
+
 case "$SENDER" in
   "mouse.entered")
-    sketchybar --set "$NAME" popup.drawing=on
+    sketchybar --set "$ITEM_NAME" popup.drawing=on
     ;;
   "mouse.exited.global")
-    sketchybar --set "$NAME" popup.drawing=off
+    sketchybar --set "$ITEM_NAME" popup.drawing=off
     ;;
   *)
     PERCENTAGE=$(pmset -g batt | grep -Eo "\d+%" | head -1 | tr -d '%')
@@ -44,7 +46,7 @@ case "$SENDER" in
       TIME_STR="100% / Carregado"
     fi
 
-    sketchybar --set "$NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%" \
+    sketchybar --set "$ITEM_NAME" icon="$ICON" icon.color="$COLOR" label="${PERCENTAGE}%" \
                --set battery.status label="$STATUS_TEXT" \
                --set battery.time label="$TIME_STR"
     ;;
