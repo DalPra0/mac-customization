@@ -37,20 +37,20 @@ BAR_BG=0xf2181825
 BAR_BORDER=0x44cba6f7
 POPUP_BG=0xfa1e1e2e
 
-# Configuração da Barra Flutuante (Catppuccin Mocha Elegante)
+# Configuração da Barra (Opção A: Integrada ao Topo & Espaço Reservado pelo macOS)
 sketchybar --bar \
-  height=34 \
+  height=32 \
   color=$BAR_BG \
-  border_color=$BAR_BORDER \
-  border_width=1 \
-  margin=8 \
-  y_offset=4 \
-  corner_radius=10 \
+  border_color=$TRANSPARENT \
+  border_width=0 \
+  margin=0 \
+  y_offset=0 \
+  corner_radius=0 \
   blur_radius=30 \
   position=top \
   topmost=window \
-  padding_left=8 \
-  padding_right=8
+  padding_left=12 \
+  padding_right=12
 
 # Estilo Padrão para Itens
 sketchybar --default \
