@@ -4,6 +4,7 @@ ITEM_NAME="${NAME:-git}"
 
 case "$SENDER" in
   "mouse.entered")
+    touch /tmp/sketchybar_popup_open
     sketchybar --set front_app popup.drawing=off \
                --set ollama popup.drawing=off \
                --set battery popup.drawing=off \
@@ -14,6 +15,7 @@ case "$SENDER" in
     exit 0
     ;;
   "mouse.exited"|"mouse.exited.global")
+    rm -f /tmp/sketchybar_popup_open
     sketchybar --set "$ITEM_NAME" popup.drawing=off
     exit 0
     ;;

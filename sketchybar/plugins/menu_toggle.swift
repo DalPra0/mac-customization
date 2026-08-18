@@ -1,6 +1,6 @@
 import Cocoa
 
-var wasInPopupZone = false
+let flagPath = "/tmp/sketchybar_popup_open"
 let popupZoneHeight: CGFloat = 220
 
 Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { _ in
@@ -8,11 +8,9 @@ Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { _ in
     let mouse = NSEvent.mouseLocation
     let distFromTop = screen.frame.maxY - mouse.y
     
-    // Auto-dismiss all open popups instantly when cursor moves down out of popup zone
-    if distFromTop <= popupZoneHeight {
-        wasInPopupZone = true
-    } else if wasInPopupZone {
-        wasInPopupZone = false
+    // Dispara o fechamento SOMENTE se um popup estiver realmente aberto e o mouse saiu da zona
+    if distFromTop > popupZoneHeight && FileManager.default.fileExists(atPath: flagPath) {
+        try? FileManager.default.removeItem(atPath: flagPath)
         let task = Process()
         task.launchPath = "/opt/homebrew/bin/sketchybar"
         task.arguments = [

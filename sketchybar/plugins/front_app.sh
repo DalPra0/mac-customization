@@ -2,6 +2,7 @@
 
 case "$SENDER" in
   "mouse.entered")
+    touch /tmp/sketchybar_popup_open
     sketchybar --set ollama popup.drawing=off \
                --set git popup.drawing=off \
                --set battery popup.drawing=off \
@@ -12,6 +13,7 @@ case "$SENDER" in
     exit 0
     ;;
   "mouse.exited"|"mouse.exited.global")
+    rm -f /tmp/sketchybar_popup_open
     sketchybar --set front_app popup.drawing=off
     exit 0
     ;;
