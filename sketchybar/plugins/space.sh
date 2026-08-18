@@ -2,6 +2,7 @@
 
 SID="${NAME##*.}"
 ACTIVE_FILE="/tmp/sketchybar_active_space"
+SWITCH_BIN="$HOME/.config/sketchybar/plugins/switch_space"
 
 if [ ! -f "$ACTIVE_FILE" ]; then
   echo "1" > "$ACTIVE_FILE"
@@ -22,16 +23,10 @@ case "$SENDER" in
       fi
     done
     
-    # Executa a troca de desktop no macOS
-    case "$SID" in
-      1) KC=18 ;;
-      2) KC=19 ;;
-      3) KC=20 ;;
-      4) KC=21 ;;
-      5) KC=23 ;;
-      *) KC=18 ;;
-    esac
-    osascript -e "tell application \"System Events\" to key code $KC using control down" 2>/dev/null || true
+    # Executa a troca de espaço nativa em Swift
+    if [ -x "$SWITCH_BIN" ]; then
+      "$SWITCH_BIN" "$SID"
+    fi
     exit 0
     ;;
 esac
