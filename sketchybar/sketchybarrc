@@ -37,20 +37,20 @@ BAR_BG=0xf2181825
 BAR_BORDER=0x44cba6f7
 POPUP_BG=0xfa1e1e2e
 
-# Configuração da Barra (Opção 1: Topo Flush Elegante & Sem Conflito com Janelas)
+# Configuração da Barra Flutuante (Catppuccin Mocha Elegante)
 sketchybar --bar \
-  height=32 \
+  height=34 \
   color=$BAR_BG \
-  border_color=$TRANSPARENT \
-  border_width=0 \
-  margin=0 \
-  y_offset=0 \
-  corner_radius=0 \
+  border_color=$BAR_BORDER \
+  border_width=1 \
+  margin=8 \
+  y_offset=4 \
+  corner_radius=10 \
   blur_radius=30 \
   position=top \
   topmost=off \
-  padding_left=12 \
-  padding_right=12
+  padding_left=8 \
+  padding_right=8
 
 # Estilo Padrão para Itens
 sketchybar --default \
@@ -79,7 +79,8 @@ sketchybar --add item apple.logo left \
   icon.color=$MAUVE \
   background.drawing=off \
   label.drawing=off \
-  padding_right=4
+  padding_right=4 \
+  click_script="open -a 'Mission Control'"
 
 # Workspaces Nativos do macOS (1 a 5)
 for i in 1 2 3 4 5; do
@@ -88,9 +89,10 @@ for i in 1 2 3 4 5; do
     icon=$i \
     label.drawing=off \
     script="$PLUGIN_DIR/space.sh" \
-    click_script="osascript -e 'tell application \"System Events\" to key code (17 + $i) using control down' 2>/dev/null || true" \
-    --subscribe space.$i space_change
+    click_script="$PLUGIN_DIR/space.sh" \
+    --subscribe space.$i space_change mouse.clicked
 done
+
 
 
 # Aplicativo Ativo (com Menu Inteligente Contextual)
