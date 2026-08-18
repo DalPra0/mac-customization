@@ -159,6 +159,65 @@ case "$APP_NAME" in
     ;;
 
   # --------------------------------------------------------------------------
+  # 🚀 JetBrains IDEs (CLion, IntelliJ, PyCharm, WebStorm)
+  # --------------------------------------------------------------------------
+  *"CLion"*)
+    A1_ICON="󰐊" A1_LABEL="Compilar & Rodar (⌃R)" A1_COLOR=$GREEN
+    A1_CMD="osascript -e 'tell application \"CLion\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using control down'"
+
+    A2_ICON="󰃢" A2_LABEL="Build Target (⌘F9)" A2_COLOR=$YELLOW
+    A2_CMD="osascript -e 'tell application \"CLion\" to activate' -e 'tell application \"System Events\" to key code 101 using command down'"
+
+    A3_ICON="󰙨" A3_LABEL="Debugger C/C++ (⌃D)" A3_COLOR=$BLUE
+    A3_CMD="osascript -e 'tell application \"CLion\" to activate' -e 'tell application \"System Events\" to keystroke \"d\" using control down'"
+
+    A4_ICON="󰘳" A4_LABEL="Search Everywhere (⇧⇧)" A4_COLOR=$MAUVE
+    A4_CMD="osascript -e 'tell application \"CLion\" to activate' -e 'tell application \"System Events\" to keystroke \"a\" using {command down, shift down}'"
+    ;;
+
+  *"IntelliJ IDEA"*|*"IDEA"*)
+    A1_ICON="󰐊" A1_LABEL="Run App (⌃R)" A1_COLOR=$GREEN
+    A1_CMD="osascript -e 'tell application \"IntelliJ IDEA\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using control down' 2>/dev/null || osascript -e 'tell application \"IntelliJ IDEA CE\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using control down'"
+
+    A2_ICON="󰙨" A2_LABEL="Run Tests (⌃⇧R)" A2_COLOR=$BLUE
+    A2_CMD="osascript -e 'tell application \"IntelliJ IDEA\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using {control down, shift down}' 2>/dev/null || true"
+
+    A3_ICON="󰃢" A3_LABEL="Build Project (⌘F9)" A3_COLOR=$YELLOW
+    A3_CMD="osascript -e 'tell application \"IntelliJ IDEA\" to activate' -e 'tell application \"System Events\" to key code 101 using command down' 2>/dev/null || true"
+
+    A4_ICON="󰘳" A4_LABEL="Search Everywhere (⇧⇧)" A4_COLOR=$MAUVE
+    A4_CMD="osascript -e 'tell application \"IntelliJ IDEA\" to activate' -e 'tell application \"System Events\" to keystroke \"a\" using {command down, shift down}' 2>/dev/null || true"
+    ;;
+
+  *"PyCharm"*)
+    A1_ICON="󰐊" A1_LABEL="Executar Script (⌃R)" A1_COLOR=$GREEN
+    A1_CMD="osascript -e 'tell application \"PyCharm\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using control down' 2>/dev/null || osascript -e 'tell application \"PyCharm CE\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using control down'"
+
+    A2_ICON="󰙨" A2_LABEL="Debug Python (⌃D)" A2_COLOR=$BLUE
+    A2_CMD="osascript -e 'tell application \"PyCharm\" to activate' -e 'tell application \"System Events\" to keystroke \"d\" using control down' 2>/dev/null || true"
+
+    A3_ICON="󰆍" A3_LABEL="Python Console" A3_COLOR=$PEACH
+    A3_CMD="osascript -e 'tell application \"PyCharm\" to activate' -e 'tell application \"System Events\" to keystroke \"e\" using {option down, shift down}' 2>/dev/null || true"
+
+    A4_ICON="󰘳" A4_LABEL="Search Everywhere (⇧⇧)" A4_COLOR=$MAUVE
+    A4_CMD="osascript -e 'tell application \"PyCharm\" to activate' -e 'tell application \"System Events\" to keystroke \"a\" using {command down, shift down}' 2>/dev/null || true"
+    ;;
+
+  *"WebStorm"*)
+    A1_ICON="󰐊" A1_LABEL="Run / Start (⌃R)" A1_COLOR=$GREEN
+    A1_CMD="osascript -e 'tell application \"WebStorm\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using control down'"
+
+    A2_ICON="󰙨" A2_LABEL="Rodar Testes (⌃⇧R)" A2_COLOR=$BLUE
+    A2_CMD="osascript -e 'tell application \"WebStorm\" to activate' -e 'tell application \"System Events\" to keystroke \"r\" using {control down, shift down}'"
+
+    A3_ICON="󰘐" A3_LABEL="Reformat Code (⌥⌘L)" A3_COLOR=$SKY
+    A3_CMD="osascript -e 'tell application \"WebStorm\" to activate' -e 'tell application \"System Events\" to keystroke \"l\" using {command down, option down}'"
+
+    A4_ICON="󰘳" A4_LABEL="Search Everywhere (⇧⇧)" A4_COLOR=$MAUVE
+    A4_CMD="osascript -e 'tell application \"WebStorm\" to activate' -e 'tell application \"System Events\" to keystroke \"a\" using {command down, shift down}'"
+    ;;
+
+  # --------------------------------------------------------------------------
   # 💻 Editores & Terminais
   # --------------------------------------------------------------------------
   *"Cursor"*|*"Antigravity"*|*"Zed"*|*"Code"*|*"Visual Studio Code"*)
