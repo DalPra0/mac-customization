@@ -35,6 +35,7 @@ Timer.scheduledTimer(withTimeInterval: 0.05, repeats: true) { _ in
             "--set", "front_app", "popup.drawing=off",
             "--set", "ollama", "popup.drawing=off",
             "--set", "git", "popup.drawing=off",
+            "--set", "stats", "popup.drawing=off",
             "--set", "battery", "popup.drawing=off",
             "--set", "network", "popup.drawing=off",
             "--set", "volume", "popup.drawing=off",
